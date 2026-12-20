@@ -1,0 +1,11 @@
+all lengths: selected 2 gap patterns 192 zero
+all lengths: selected 4 gap patterns 1920 zero
+all lengths: inversion count and minimum split OK
+direct length 3 odd coefficients 6 value 1
+direct length 4 odd coefficients 12 value 0
+direct length 5 odd coefficients 92 value 1
+direct length 6 odd coefficients 302 value 0
+direct length 7 odd coefficients 1312 value 1
+direct length 8 odd coefficients 4294 value 0
+direct length 9 odd coefficients 15110 value 1
+direct checks OK

@@ -1,0 +1,2253 @@
+Br4.kernel_eq_span (r i : ℕ) :
+  killed r i r = Subgroup.closure {y | ∃ z, Finset.range r ⊆ letters r i z ∧ y = entry r i z}
+Br4.full_word_expansion (r i : ℕ) : joint r ⊓ Burnside.L (Burnside.B r) i = totalWords r i
+Br4.weighted.{u_1} {A : Type u_1} [Group A] {r i : ℕ} {w : ℕ → ℕ} {f : Burnside.B r →* A} (hf : hasWeights w f)
+  {g : Burnside.B r} (hg : g ∈ joint r) (hi : g ∈ Burnside.L (Burnside.B r) i) :
+  f g ∈ Burnside.L A (i + ∑ j ∈ Finset.range r, w j)
+Br4.weighted_change.{u_1} {A : Type u_1} [Group A] {r i h : ℕ} {w : ℕ → ℕ} {f g : Burnside.B r →* A}
+  (hf : hasWeights w f) (hg : hasWeights w g)
+  (e : ∀ (j : Fin r), (Burnside.q (w ↑j + h)) (f (Burnside.x j)) = (Burnside.q (w ↑j + h)) (g (Burnside.x j)))
+  {u : Burnside.B r} (hu : u ∈ joint r) (hi : u ∈ Burnside.L (Burnside.B r) i) :
+  (Burnside.q (i + ∑ j ∈ Finset.range r, w j + h)) (f u) = (Burnside.q (i + ∑ j ∈ Finset.range r, w j + h)) (g u)
+Br4.change_prefix.{u_1} {A : Type u_1} [Group A] {p h : ℕ} (e : Burnside.ExpFour A) {a H : A} (ha : a ∈ Burnside.L A p)
+  (hH : H ∈ Burnside.L A h) (b c z : A) :
+  (Burnside.q (7 + p + h)) (E a b c (z * H)) = (Burnside.q (7 + p + h)) (E a b c z)
+Br4.Laws.engel.{u_1} {A : Type u_1} [Group A] (lawA : Burnside.ExpFour A) (a b c z : A) :
+  Burnside.bracket (Burnside.bracket (Burnside.bracket (Burnside.bracket (Burnside.bracket a b) c) z) z) z ∈
+    Burnside.L A 7
+Br4.Laws.short_laws.{u_1} {A : Type u_1} [Group A] (lawA : Burnside.ExpFour A) (a b c d : A) :
+  Burnside.bracket (Burnside.bracket (Burnside.bracket (Burnside.bracket (a ^ 2) b) b) b) c ∈ Burnside.L A 6 ∧
+    Laws.T a b c [] * Laws.T a c b [] ∈ Burnside.L A 4 ∧
+      Laws.T a b b [] ∈ Burnside.L A 4 ∧
+        Laws.T a b c [] * (Laws.T b a c [] * Laws.T c a b []) ∈ Burnside.L A 4 ∧
+          Laws.T a b c [d] * Laws.T d b c [a] ∈ Burnside.L A 5 ∧
+            Laws.T a b c [b] * Laws.T b c b [a] ∈ Burnside.L A 5 ∧
+              Laws.T a b c [a, d] ∈ Burnside.L A 6 ∧
+                Laws.T a a c [c, b] ∈ Burnside.L A 6 ∧
+                  Laws.T a a c [a, b] ∈ Burnside.L A 6 ∧ Laws.T a a c [b, d] * Laws.T a a b [c, d] ∈ Burnside.L A 6
+Br4.face_count.{u_1} {A : Type u_1} [CommGroup A] {M : Finset ℕ} {a d : ℕ} (ha : a ∈ M) (v : Finset ℕ → A)
+  (exp : ∀ D ∈ Finset.powersetCard d M, v D ^ 2 = 1) (rel : faces M d v)
+  (read : A →* Burnside.Coordinates (↥(Finset.powersetCard d (M.erase a))) 2)
+  (sep : ∀ (D : ↥(Finset.powersetCard d (M.erase a))), read (v ↑D) = Burnside.unitVector D) :
+  Nat.card ↥(candidates M d v) = 2 ^ (M.card - 1).choose d
+Br4.small_full (s i : ℕ) (hs : s ≤ 6) : full s i = 2 ^ row s (i + 1)
+Br4.through_six (r i : ℕ) (hi : i < 6) :
+  (Burnside.L (Burnside.B r) (i + 1)).relIndex (Burnside.L (Burnside.B r) i) = 2 ^ predicted r (i + 1)
+Br4.first_six_index (r : ℕ) : (Burnside.L (Burnside.B r) 6).index = 2 ^ ∑ i ∈ Finset.range 6, predicted r (i + 1)
+Br4.sum_row (s : ℕ) : ∑ n ∈ Finset.range (3 * s + 1), row s n = supportTotal s
+Br4.sum_predicted (r : ℕ) : ∑ i ∈ Finset.range (3 * r), predicted r (i + 1) = exponent r
+Br4.exponent_closed (r : ℕ) : ↑(exponent r) = closed r
+Br4.order_le_six (r : ℕ) (hr : r ≤ 6) : Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r
+Br4.numerical_orders :
+  Nat.card (Burnside.B 1) = 2 ^ 2 ∧
+    Nat.card (Burnside.B 2) = 2 ^ 12 ∧
+      Nat.card (Burnside.B 3) = 2 ^ 69 ∧
+        Nat.card (Burnside.B 4) = 2 ^ 422 ∧ Nat.card (Burnside.B 5) = 2 ^ 2728 ∧ Nat.card (Burnside.B 6) = 2 ^ 18191
+def Br4.LargeSupport : ℕ → Prop :=
+fun r => ∀ (s : ℕ), 7 ≤ s → s ≤ r → ∀ (i : ℕ), s ≤ i + 1 → i + 1 ≤ 3 * s - 1 → full s i = 2 ^ row s (i + 1)
+Br4.factors_from_large (r : ℕ) (h : LargeSupport r) (i : ℕ) :
+  (Burnside.L (Burnside.B r) (i + 1)).relIndex (Burnside.L (Burnside.B r) i) = 2 ^ predicted r (i + 1)
+Br4.order_from_large (r : ℕ) (h : LargeSupport r) : Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r
+structure Br4.Seven.Bounds : Prop
+number of parameters: 0
+fields:
+  Br4.Seven.Bounds.upper : ∀ i < 20, Seven.factor i ≤ 2 ^ Seven.raw i
+  Br4.Seven.Bounds.lower : ∀ (a b e : ℕ),
+      (a, b, e) ∈ Seven.affine → 2 ^ e ≤ (Burnside.L Seven.B7 b).relIndex (Burnside.L Seven.B7 a)
+  Br4.Seven.Bounds.eight : full 7 7 ≤ 2 ^ Seven.extra8
+  Br4.Seven.Bounds.thirteen : 2 ^ Seven.extra13 ≤ full 7 12
+constructor:
+  Br4.Seven.Bounds.mk (upper : ∀ i < 20, Seven.factor i ≤ 2 ^ Seven.raw i)
+    (lower : ∀ (a b e : ℕ), (a, b, e) ∈ Seven.affine → 2 ^ e ≤ (Burnside.L Seven.B7 b).relIndex (Burnside.L Seven.B7 a))
+    (eight : full 7 7 ≤ 2 ^ Seven.extra8) (thirteen : 2 ^ Seven.extra13 ≤ full 7 12) : Seven.Bounds
+Br4.Seven.factors (h : Seven.Bounds) (i : ℕ) (hi : i < 19) : Seven.factor i = 2 ^ Seven.corrected i
+Br4.Seven.seven (h : Seven.Bounds) : Nat.card Seven.B7 = 2 ^ 123046 ∧ Group.nilpotencyClass Seven.B7 = 19
+'Br4.kernel_eq_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.full_word_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.weighted_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.change_prefix' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Laws.engel' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Laws.short_laws' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.face_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.small_full' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.through_six' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.numerical_orders' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.sum_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.sum_predicted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.exponent_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.order_le_six' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.factors_from_large' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.order_from_large' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Seven.seven' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Br4.whole_six_thirteen : (Burnside.L (Burnside.B 6) 13).relIndex (Burnside.L (Burnside.B 6) 12) = 2 ^ 694
+Br4.full_six_thirteen : full 6 12 = 2 ^ 604
+Br4.proper_six_thirteen :
+  (Burnside.L (Burnside.B 6) 13).relIndex (Burnside.L (Burnside.B 6) 12) = full 6 12 * 2 ^ (6 * 15)
+Br4.full_six_thirteen_ne : full 6 12 ≠ 2 ^ 694
+Br4.full_six_fourteen : full 6 13 = 2 ^ 245
+Br4.proper_seven_thirteen :
+  (Burnside.L (Burnside.B 7) 13).relIndex (Burnside.L (Burnside.B 7) 12) = full 7 12 * 2 ^ 4543
+'Br4.full_six_thirteen_ne' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Br4.D_recursion.{u_1} {A : Type u_1} [Group A] (e : Burnside.ExpFour A) (i : ℕ) :
+  D A (i + 1) = Subgroup.closure ((fun x => x ^ 2) '' ↑(D A i)) ⊔ ⁅D A i, ⊤⁆
+Br4.adjoint_square.{u_1} {A : Type u_1} [Group A] {i : ℕ} {u : A} (e : Burnside.ExpFour A) (hu : u ∈ D A i) (v : A) :
+  (Burnside.q (i + 3)) (Burnside.bracket u (v ^ 2)) = (Burnside.q (i + 3)) (Burnside.bracket (Burnside.bracket u v) v)
+Br4.square_congr.{u_1} {A : Type u_1} [Group A] (e : Burnside.ExpFour A) (a b : A) (hab : a⁻¹ * b ∈ D A 1) :
+  (Burnside.q 2) (a ^ 2) = (Burnside.q 2) (b ^ 2)
+Br4.own_square.{u_1} {A : Type u_1} [Group A] (a : A) : Burnside.bracket a (a ^ 2) = 1
+Br4.weighted_D.{u_1} {A : Type u_1} [Group A] {i r : ℕ} (e : Burnside.ExpFour A) (w : ℕ → ℕ) (f : Burnside.B r →* A)
+  (hf : ∀ (j : Fin r), f (Burnside.x j) ∈ D A (w ↑j)) {g : Burnside.B r} (hg : g ∈ joint r)
+  (hi : g ∈ Burnside.L (Burnside.B r) i) : f g ∈ D A (i + ∑ j ∈ Finset.range r, w j)
+'Br4.weighted_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Br4.Star.verified : Star.testWord ∈ Burnside.L (Burnside.B 6) 8
+'Br4.Star.verified' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Br4.Star.insertion.{u_1} {A : Type u_1} [Group A] {a : A} {p : ℕ} (e : Burnside.ExpFour A) (ha : a ∈ Burnside.L A p)
+  (b c l d f : A) :
+  Star.expression (Burnside.bracket (Burnside.bracket a b) c) l (Burnside.bracket d f) ∈ Burnside.L A (8 + p)
+'Br4.Star.insertion' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Br4.Star.insertion_with_tail.{u_1} {A : Type u_1} [Group A] {a : A} {p : ℕ} (e : Burnside.ExpFour A)
+  (ha : a ∈ Burnside.L A p) (b c l d f : A) (t : List A) :
+  have P := Burnside.bracket (Burnside.bracket a b) c;
+  have H := Burnside.bracket d f;
+  Star.append (Burnside.bracket (Burnside.bracket (Burnside.bracket P H) l) l) t *
+        Star.append (Burnside.bracket (Burnside.bracket (Burnside.bracket P l) H) l) t *
+      Star.append (Burnside.bracket (Burnside.bracket (Burnside.bracket P l) l) H) t ∈
+    Burnside.L A (p + 8 + t.length)
+'Br4.Star.insertion_with_tail' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Br4.Star.correction_shape (z : Burnside.Letter × List Burnside.Letter) : z ∈ Star.correction → Star.admissible z
+'Br4.Star.correction_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Br4.Star.edge_equality.{u_1} {A : Type u_1} [Group A] (e : Burnside.ExpFour A) (f : Burnside.Letter → A) :
+  Laws.T (f 2) (f 1) (f 0) [f 3] * Laws.T (f 3) (f 1) (f 0) [f 2] * (List.map (Star.ordinary f) Star.correction).prod ∈
+    Burnside.L A 6
+'Br4.Star.edge_equality' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Br4.Star.coincident_edges.{u_1} {A : Type u_1} [Group A] (e : Burnside.ExpFour A) (f : Burnside.Letter → A) (t : List A)
+  (Y : Subgroup A) (deep : Burnside.L A (6 + t.length) ≤ Y)
+  (repeated : ∀ (z : Star.Term), Star.admissible z → Star.append (Star.ordinary f z) t ∈ Y) :
+  Star.append (Laws.T (f 2) (f 1) (f 0) [f 3]) t * Star.append (Laws.T (f 3) (f 1) (f 0) [f 2]) t ∈ Y
+'Br4.Star.coincident_edges' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Br4.Star.glued_cancel.{u_1, u_2} {A : Type u_1} [CommGroup A] {V : Type u_2} [DecidableEq V] [Fintype V] (l u v : V)
+  (hvl : v ≠ l) (hvu : v ≠ u) (F G : V → V → A) (exp : ∀ (a : A), a ^ 2 = 1)
+  (left : ∀ (i j : V), i ≠ l → j ≠ l → F i j = F v i * F v j)
+  (right : ∀ (i j : V), i ≠ u → j ≠ u → G i j = G v i * G v j) (common : ∀ (i : V), i ≠ l → i ≠ u → F v i = G v i)
+  (read : A →* Burnside.Coordinates { i // i ≠ v } 2)
+  (sep : ∀ (i : { i // i ≠ v }), read (if ↑i = l then G v ↑i else F v ↑i) = Burnside.unitVector i) {y : A}
+  (hy : y ∈ Subgroup.closure (Star.edgeSet l F ∪ Star.edgeSet u G)) (hz : read y = 1) : y = 1
+'Br4.Star.glued_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Br4.Star.all_stars.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (odd : Odd (Fintype.card V))
+  (R : AddSubgroup (Star.Edges V)) (inv : ∀ w ∈ R, ∀ (p : Equiv.Perm V), Star.permute w p ∈ R) {w : Star.Edges V}
+  (hw : w ∈ R) (tri : ∀ (x y z : V), w x y + w y z = w x z) {a b : V} (hab : w a b = 1) (i : V) : Br4.Star.star i ∈ R
+'Br4.Star.all_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+Br4.Lists.seventh_exact : full 7 6 = 2 ^ 85
+Br4.through_seven (r i : ℕ) (hi : i < 7) :
+  (Burnside.L (Burnside.B r) (i + 1)).relIndex (Burnside.L (Burnside.B r) i) = 2 ^ predicted r (i + 1)
+Br4.seven_seven :
+  (Burnside.L (Burnside.B 7) 7).relIndex (Burnside.L (Burnside.B 7) 6) = 2 ^ 7561 ∧
+    Nat.card (Burnside.B 7 ⧸ Burnside.L (Burnside.B 7) 7) = 2 ^ 14036
+Br4.quotient_seven (r : ℕ) : Nat.card (Burnside.B r ⧸ Burnside.L (Burnside.B r) 7) = 2 ^ bits7 r
+Br4.group_support (r : ℕ) : Nat.card (Burnside.B r) = ∏ s ∈ Finset.range (r + 1), Nat.card ↥(joint s) ^ r.choose s
+Br4.reduction_by_support (r : ℕ) :
+  (∀ s ≤ r, Nat.card (Burnside.B s) = 2 ^ exponent s) ↔ ∀ s ≤ r, 7 ≤ s → Nat.card ↥(joint s) = 2 ^ supportTotal s
+Br4.cut_index (r i : ℕ) : (cut r (i + 1)).relIndex (cut r i) = full r i
+Br4.Marks.injective (n : ℕ) (hn : 1 ≤ n) : Function.Injective ⇑(Marks.evaluate n)
+Br4.Marks.cubic_relation {r : ℕ} (hr : 2 ≤ r) (l : Fin r) (s w t : List (Fin r)) (hw : w.Nodup)
+  (fresh : ∀ i ∈ w, i ≠ l ∧ i ∉ s) (cover : ∀ (i : Fin r), i ∈ l :: (s ++ w ++ t)) :
+  Marks.context Burnside.x l s w t ∈ Burnside.L (Burnside.B r) r
+Br4.Marks.presentation {r : ℕ} (hr : 2 ≤ r) (l : Fin r) (alphabet : Marks.Actors r) (nod : (l :: alphabet).Nodup)
+  (all : ∀ (i : Fin r), i ∈ l :: alphabet) (rows : List (Marks.Actors r)) (lists : ∀ w ∈ rows, List.Perm w alphabet) :
+  Marks.listProduct l rows ∈ Burnside.L (Burnside.B r) r ↔
+    ∀ (D : Type) [inst : CommGroup D] (f : Marks.Actors r → D), Marks.allowed alphabet f → (List.map f rows).prod = 1
+Br4.Marks.span_marked {n : ℕ} (l : Fin (n + 1)) (actors : Marks.Actors (n + 1)) (nd : (l :: actors).Nodup)
+  (len : List.length actors = n) (S : Subgroup (Marks.M (n + 1)))
+  (gen : ∀ (w : List (Fin (n + 1))), w.Perm actors → Marks.act (Marks.b (n + 1)) (Marks.b (n + 1) l) w ∈ S) :
+  (Marks.evaluate n).range ≤ S
+Br4.Cubic.equivalence (n : ℕ) (hn : 1 ≤ n) : Cubic.Space n ≃* ↥(Marks.multilinear (n + 1))
+Br4.Cubic.rank_identity (n : ℕ) (hn : 1 ≤ n) : full (n + 1) n * Nat.card ↥(Cubic.rows n) = 2 ^ n.factorial
+Br4.Eight.exact_eight : full 8 7 = 2 ^ 204
+Br4.eighth_formula (r : ℕ) :
+  (Burnside.L (Burnside.B r) 8).relIndex (Burnside.L (Burnside.B r) 7) =
+    full 7 7 ^ r.choose 7 * 2 ^ binom (fun s => if s = 7 then 0 else row s 8) r
+Br4.eighth_lower (r : ℕ) : 2 ^ predicted r 8 ≤ (Burnside.L (Burnside.B r) 8).relIndex (Burnside.L (Burnside.B r) 7)
+Br4.eighth_iff :
+  (∀ (r : ℕ), (Burnside.L (Burnside.B r) 8).relIndex (Burnside.L (Burnside.B r) 7) = 2 ^ predicted r 8) ↔
+    full 7 7 ≤ 2 ^ 600
+Br4.seven_support_lower (i : ℕ) : 2 ^ lower7 i ≤ full 7 i
+Br4.certified_order_lower (r : ℕ) : 2 ^ binom proven r ≤ Nat.card (Burnside.B r)
+Br4.B7_lower : 2 ^ 122919 ≤ Nat.card (Burnside.B 7)
+Br4.B7_class_lower : 18 ≤ Group.nilpotencyClass (Burnside.B 7)
+Br4.B8_lower : 2 ^ 600995 ≤ Nat.card (Burnside.B 8)
+Br4.missing_bits :
+  List.map (fun n => row 7 n - floorBits 7 n) openWeights = [1, 28, 70, 28] ∧ supportTotal 7 = 40277 + 127
+structure Br4.Remaining (r : ℕ) : Prop
+number of parameters: 1
+fields:
+  Br4.Remaining.diagonal : ∀ (i : ℕ), 8 ≤ i → i + 1 ≤ r → DiagonalRank i
+  Br4.Remaining.upper : ∀ (s : ℕ),
+      7 ≤ s → s ≤ r → ∀ (n : ℕ), 9 ≤ n → s < n → n ≤ 3 * s - 1 → full s (n - 1) ≤ 2 ^ row s n
+  Br4.Remaining.lower7 : 7 ≤ r → ∀ n ∈ openWeights, 2 ^ row 7 n ≤ full 7 (n - 1)
+  Br4.Remaining.lowerBig : ∀ (s : ℕ), 8 ≤ s → s ≤ r → ∀ (n : ℕ), s < n → n ≤ 3 * s - 2 → 2 ^ row s n ≤ full s (n - 1)
+constructor:
+  Br4.Remaining.mk {r : ℕ} (diagonal : ∀ (i : ℕ), 8 ≤ i → i + 1 ≤ r → DiagonalRank i)
+    (upper : ∀ (s : ℕ), 7 ≤ s → s ≤ r → ∀ (n : ℕ), 9 ≤ n → s < n → n ≤ 3 * s - 1 → full s (n - 1) ≤ 2 ^ row s n)
+    (lower7 : 7 ≤ r → ∀ n ∈ openWeights, 2 ^ row 7 n ≤ full 7 (n - 1))
+    (lowerBig : ∀ (s : ℕ), 8 ≤ s → s ≤ r → ∀ (n : ℕ), s < n → n ≤ 3 * s - 2 → 2 ^ row s n ≤ full s (n - 1)) :
+    Remaining r
+Br4.general_factors {r : ℕ} (h : Remaining r) (i : ℕ) :
+  (Burnside.L (Burnside.B r) (i + 1)).relIndex (Burnside.L (Burnside.B r) i) = 2 ^ predicted r (i + 1)
+Br4.general_order {r : ℕ} (h : Remaining r) : Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r
+Br4.order_only {r : ℕ} (h : ∀ s ≤ r, 7 ≤ s → Nat.card ↥(joint s) = 2 ^ supportTotal s) :
+  Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r
+'Br4.Lists.seventh_exact' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.quotient_seven' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.group_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.reduction_by_support' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Marks.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Cubic.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Cubic.rank_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Eight.exact_eight' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.eighth_formula' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.eighth_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.eighth_lower' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.certified_order_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.B7_lower' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.B7_class_lower' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.B8_lower' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.general_factors' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.general_order' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.order_only' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Br4.Marks.weighted_cubic.{u_1} {A : Type u_1} [Group A] {r : ℕ} (lawA : Burnside.ExpFour A) (f : Fin r → A)
+  (weight : ℕ → ℕ) (hf : ∀ (i : Fin r), f i ∈ Burnside.L A (weight ↑i)) (hr : 2 ≤ r) (l : Fin r) (s w t : List (Fin r))
+  (hw : w.Nodup) (fresh : ∀ i ∈ w, i ≠ l ∧ i ∉ s) (cover : ∀ (i : Fin r), i ∈ l :: (s ++ w ++ t)) :
+  Marks.context f l s w t ∈ Burnside.L A (r + ∑ j ∈ Finset.range r, weight j)
+Br4.Marks.six_terms.{u_1} {A : Type u_1} [Group A] {i j k l : ℕ} (lawA : Burnside.ExpFour A) {u a b c : A}
+  (hu : u ∈ Burnside.L A i) (ha : a ∈ Burnside.L A j) (hb : b ∈ Burnside.L A k) (hc : c ∈ Burnside.L A l) :
+  Marks.term u a b c *
+      (Marks.term u a c b * (Marks.term u b a c * (Marks.term u b c a * (Marks.term u c a b * Marks.term u c b a)))) ∈
+    Burnside.L A (i + j + k + l + 4)
+Br4.Cubic.lift_test {n : ℕ} {D : Type} [CommGroup D] (F : Cubic.W n → D) (ok : Marks.allowed (Cubic.letters n) F) :
+  ∃ f, ∀ (w : Cubic.W n), List.Perm w (Cubic.letters n) → f ((Cubic.project n) (Cubic.basis w)) = F w
+Br4.Cubic.first_lower (n : ℕ) (hn : 1 ≤ n) : 2 ^ n ≤ full (n + 1) n
+Br4.joint_general_lower (n : ℕ) (hn : 1 ≤ n) : 2 ^ n ≤ Nat.card ↥(joint (n + 1))
+Br4.class_lower (n : ℕ) (hn : 1 ≤ n) : n + 1 ≤ Group.nilpotencyClass (Burnside.B (n + 1))
+Br4.diagonal_iff (n : ℕ) (hn : 3 ≤ n) : full (n + 1) n = 2 ^ row (n + 1) (n + 1) ↔ DiagonalRank n
+Br4.diagonal_through_eight (n : ℕ) (hn : n ≤ 7) : full (n + 1) n = 2 ^ row (n + 1) (n + 1)
+Br4.joint_cubic (n : ℕ) (hn : 1 ≤ n) :
+  Nat.card ↥(joint (n + 1)) = Nat.card (Cubic.Space n) * Nat.card ↥(cut (n + 1) (n + 1))
+Br4.order_by_tails {r : ℕ}
+  (h :
+    ∀ (n : ℕ),
+      6 ≤ n → n + 1 ≤ r → Nat.card (Cubic.Space n) * Nat.card ↥(cut (n + 1) (n + 1)) = 2 ^ supportTotal (n + 1)) :
+  Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r
+Br4.Eight.repeat_upper : full 7 7 ≤ 2 ^ 840
+Br4.Eight.rank7_interval : 2 ^ 11891 ≤ Seven.factor 7 ∧ Seven.factor 7 ≤ 2 ^ 12131
+'Br4.Marks.weighted_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Marks.six_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Cubic.first_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.diagonal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.joint_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.order_by_tails' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Eight.repeat_upper' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Eight.rank7_interval' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Br4.Link.exchange.{u_1} {A : Type u_1} [Group A] {a : A} (e : Burnside.ExpFour A) (ha : a ∈ Burnside.L A 2)
+  (b c x y : A) :
+  have P := Burnside.bracket (Burnside.bracket a b) c;
+  (Burnside.q 8) (Link.shift P x y) * (Burnside.q 8) (Link.shift P y x) = 1
+Br4.Eight.tail_zero (j : Fin 7) (a b c d e : Fin 8) : Eight.product j (Eight.bracketTail a b c d e) = 1
+Br4.Eight.end_zero (j : Fin 7) (a b c d e : Fin 8) : Eight.product j (Eight.bracketEnd a b c d e) = 1
+Br4.Eight.upper601 : full 7 7 ≤ 2 ^ 601
+Br4.Odd.correction {S : Subgroup ↥Eight.K} (prev : Eight.earlier S 6) :
+  Odd.bad Finset.univ ≤ Subgroup.comap (Burnside.q 8) (Subgroup.map Eight.emb S)
+Br4.Odd.elementary : Marks.BinaryNormal Odd.N
+Br4.Odd.total_zero : (List.map Odd.col Odd.kept).prod = 1
+Br4.Odd.short_zero : (List.map Odd.col Odd.short).prod = 1
+Br4.Odd.lifted_mem {S : Subgroup ↥Eight.K} (prev : Eight.earlier S 6) :
+  (Burnside.q 8) (List.map Odd.comb Odd.long).prod ∈ Subgroup.map Eight.emb S
+Br4.Odd.last_mem {S : Subgroup ↥Eight.K} (prev : Eight.earlier S 6) :
+  Burnside.Binary.eval (Eight.V 6) (Odd.newMask Odd.long) ∈ S
+Br4.Odd.upper600 : full 7 7 ≤ 2 ^ 600
+Br4.Odd.exact600 : full 7 7 = 2 ^ 600
+Br4.Odd.rank7_eight : Seven.factor 7 = 2 ^ 11891
+Br4.full_through_eight (s i : ℕ) (h : s ≤ 6 ∨ i < 8) : full s i = 2 ^ row s (i + 1)
+Br4.through_eight (r i : ℕ) (hi : i < 8) :
+  (Burnside.L (Burnside.B r) (i + 1)).relIndex (Burnside.L (Burnside.B r) i) = 2 ^ predicted r (i + 1)
+Br4.factor_eight (r : ℕ) : (Burnside.L (Burnside.B r) 8).relIndex (Burnside.L (Burnside.B r) 7) = 2 ^ eighth r
+def Br4.bits8 : ℕ → ℕ :=
+fun r =>
+  2 * r + 8 * r.choose 2 + 39 * r.choose 3 + 180 * r.choose 4 + 538 * r.choose 5 + 871 * r.choose 6 + 685 * r.choose 7 +
+    204 * r.choose 8
+Br4.quotient_eight (r : ℕ) : Nat.card (Burnside.B r ⧸ Burnside.L (Burnside.B r) 8) = 2 ^ bits8 r
+Br4.values8 :
+  Nat.card (Burnside.B 7 ⧸ Burnside.L (Burnside.B 7) 8) = 2 ^ 25927 ∧
+    Nat.card (Burnside.B 8 ⧸ Burnside.L (Burnside.B 8) 8) = 2 ^ 75224
+Br4.order_seven (up : ∀ (n : ℕ), 9 ≤ n → n ≤ 20 → full 7 (n - 1) ≤ 2 ^ row 7 n)
+  (low : ∀ n ∈ openWeights, 2 ^ row 7 n ≤ full 7 (n - 1)) : Nat.card (Burnside.B 7) = 2 ^ 123046
+'Br4.Link.exchange' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Eight.tail_zero' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Eight.upper601' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Odd.correction' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Odd.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Odd.total_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Odd.last_mem' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Odd.exact600' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.full_through_eight' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.through_eight' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.factor_eight' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.quotient_eight' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.values8' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.order_seven' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+inductive Br4.Engel.In.{u_2} : (A : Type u_2) → [Group A] → ℕ → A → Prop
+number of parameters: 2
+constructors:
+Br4.Engel.In.deep : ∀ {A : Type u_2} [inst : Group A] {n : ℕ} {g : A}, g ∈ D A (n + 1) → Engel.In A n g
+Br4.Engel.In.first : ∀ {A : Type u_2} [inst : Group A] (u x : A), Engel.In A 3 (Engel.cube u x)
+Br4.Engel.In.second : ∀ {A : Type u_2} [inst : Group A] {u : A}, u ∈ D A 1 → ∀ (x : A), Engel.In A 4 (Engel.cube u x)
+Br4.Engel.In.mul : ∀ {A : Type u_2} [inst : Group A] {n : ℕ} {u v : A},
+  Engel.In A n u → Engel.In A n v → Engel.In A n (u * v)
+Br4.Engel.In.inv : ∀ {A : Type u_2} [inst : Group A] {n : ℕ} {u : A}, Engel.In A n u → Engel.In A n u⁻¹
+Br4.Engel.In.adj : ∀ {A : Type u_2} [inst : Group A] {n k : ℕ} {u v : A},
+  Engel.In A n u → v ∈ D A k → Engel.In A (n + k + 1) (Burnside.bracket u v)
+structure Br4.QuotientBounds (r : ℕ) : Prop
+number of parameters: 1
+fields:
+  Br4.QuotientBounds.diagonal : ∀ (i : ℕ), 8 ≤ i → i + 1 ≤ r → DiagonalRank i
+  Br4.QuotientBounds.upper : ∀ (s : ℕ),
+      7 ≤ s → s ≤ r → ∀ (n : ℕ), 9 ≤ n → s < n → n ≤ 3 * s - 1 → Engel.reduced s (n - 1) ≤ 2 ^ Engel.quotientBits s n
+  Br4.QuotientBounds.lower7 : 7 ≤ r → ∀ n ∈ openWeights, 2 ^ Engel.quotientBits 7 n ≤ Engel.reduced 7 (n - 1)
+  Br4.QuotientBounds.lowerBig : ∀ (s : ℕ),
+      8 ≤ s → s ≤ r → ∀ (n : ℕ), s < n → n ≤ 3 * s - 2 → 2 ^ Engel.quotientBits s n ≤ Engel.reduced s (n - 1)
+constructor:
+  Br4.QuotientBounds.mk {r : ℕ} (diagonal : ∀ (i : ℕ), 8 ≤ i → i + 1 ≤ r → DiagonalRank i)
+    (upper :
+      ∀ (s : ℕ),
+        7 ≤ s → s ≤ r → ∀ (n : ℕ), 9 ≤ n → s < n → n ≤ 3 * s - 1 → Engel.reduced s (n - 1) ≤ 2 ^ Engel.quotientBits s n)
+    (lower7 : 7 ≤ r → ∀ n ∈ openWeights, 2 ^ Engel.quotientBits 7 n ≤ Engel.reduced 7 (n - 1))
+    (lowerBig :
+      ∀ (s : ℕ),
+        8 ≤ s → s ≤ r → ∀ (n : ℕ), s < n → n ≤ 3 * s - 2 → 2 ^ Engel.quotientBits s n ≤ Engel.reduced s (n - 1)) :
+    QuotientBounds r
+Br4.Graded.jacobi.{u_1} {A : Type u_1} [Group A] {i j k : ℕ} {a b c : A} (e : Burnside.ExpFour A) (ha : a ∈ D A i)
+  (hb : b ∈ D A j) (hc : c ∈ D A k) :
+  (Burnside.q (i + j + k + 3)) (Burnside.bracket a (Burnside.bracket b c)) =
+    (Burnside.q (i + j + k + 3)) (Burnside.bracket (Burnside.bracket a b) c * Burnside.bracket (Burnside.bracket a c) b)
+Br4.Graded.weighted_cubic_D.{u_1} {A : Type u_1} [Group A] {r : ℕ} (lawA : Burnside.ExpFour A) (f : Fin r → A)
+  (weight : ℕ → ℕ) (hf : ∀ (i : Fin r), f i ∈ D A (weight ↑i)) (hr : 2 ≤ r) (l : Fin r) (s w t : List (Fin r))
+  (hw : w.Nodup) (fresh : ∀ i ∈ w, i ≠ l ∧ i ∉ s) (cover : ∀ (i : Fin r), i ∈ l :: (s ++ w ++ t)) :
+  Marks.context f l s w t ∈ D A (r + ∑ j ∈ Finset.range r, weight j)
+Br4.Graded.sigma_zero.{u_1} {A : Type u_1} [Group A] {i j k l : ℕ} (lawA : Burnside.ExpFour A) {u a b c : A}
+  (hu : u ∈ D A i) (ha : a ∈ D A j) (hb : b ∈ D A k) (hc : c ∈ D A l) :
+  (Burnside.q (i + j + k + l + 4)) (Graded.sigma u a b c) = 1
+Br4.Engel.deep_general.{u_1} {A : Type u_1} [Group A] {i : ℕ} {u : A} (e : Burnside.ExpFour A) (hu : u ∈ D A i)
+  (hi : 2 ≤ i) (x : A) : Engel.cube u x ∈ Burnside.L A (i + 4)
+Br4.Engel.operator.{u_1} {A : Type u_1} [Group A] {i : ℕ} {d : A} (e : Burnside.ExpFour A) (hd : d ∈ D A i) (u x : A) :
+  (Burnside.q (i + 5)) (Burnside.bracket d (Engel.cube u x)) =
+    (Burnside.q (i + 5)) (Engel.cube (Burnside.bracket d u) x) *
+      (Burnside.q (i + 5)) (Burnside.bracket (Engel.cube d x) u)
+Br4.Engel.central_degree_two.{u_1} {A : Type u_1} [Group A] {u : A} (e : Burnside.ExpFour A) (hu : u ∈ D A 1) (x : A)
+  (j : ℕ) : Engel.centralAt 4 (Engel.cube u x) j
+Br4.Engel.central.{u_1} {A : Type u_1} [Group A] {i : ℕ} {u : A} (e : Burnside.ExpFour A) (h : Engel.In A i u) (j : ℕ)
+  (hj : 1 ≤ j) : Engel.centralAt i u j
+Br4.Engel.all_cubes.{u_1} {A : Type u_1} [Group A] {i : ℕ} {u : A} (e : Burnside.ExpFour A) (hu : u ∈ D A i) (x : A) :
+  Engel.cube u x ∈ Engel.ideal A (i + 3)
+Br4.Engel.variation.{u_1} {A : Type u_1} [Group A] {i j : ℕ} {u h : A} (e : Burnside.ExpFour A) (hu : u ∈ D A i)
+  (hh : h ∈ D A j) (hj : 1 ≤ j) (x : A) :
+  (Burnside.q (i + j + 4)) (Engel.cube u (x * h)) =
+    (Burnside.q (i + j + 4)) (Engel.cube u x) * (Burnside.q (i + j + 4)) (Graded.triple x u h)
+Br4.Engel.derivative.{u_1} {A : Type u_1} [Group A] {i j : ℕ} {u h : A} (e : Burnside.ExpFour A) (hu : u ∈ D A (i + 2))
+  (hh : h ∈ D A j) (hj : 1 ≤ j) (x : A) : Graded.triple x u h ∈ D A (i + 2 + j + 4)
+Br4.Engel.triple_in.{u_1} {A : Type u_1} [Group A] (e : Burnside.ExpFour A) (a b c : A) :
+  Engel.In A 3 (Graded.triple a b c)
+Br4.Engel.move_first {r n : ℕ} {a d : Fin r} {s t : Engel.W r} (b c : Fin r) (h : (a :: t).Perm (d :: s))
+  (eq : 3 + List.length t = n) : Engel.value n a b c t = Engel.value n d b c s
+Br4.Engel.move_last {r n : ℕ} {c d : Fin r} {s t : Engel.W r} (a : Fin r) (h : (c :: t).Perm (d :: s))
+  (ht : 2 ≤ List.length t) (eq : 3 + List.length t = n) : Engel.value n a a c t = Engel.value n a a d s
+Br4.Engel.span {i n r : ℕ} {S : Subgroup (Burnside.B r)} (hn : 4 ≤ n) (le : Burnside.L (Burnside.B r) (n + 1) ≤ S)
+  (gen : ∀ (a b c : Fin r), Engel.covered S n 3 (Engel.basic a b c))
+  (sq : n = 4 → ∀ z ∈ D (Burnside.B r) 1, ∀ (x : Burnside.B r), Engel.cube z x ∈ S) {w : Burnside.B r}
+  (h : Engel.In (Burnside.B r) i w) : Engel.covered S n i w
+Br4.Engel.central_endpoint {u : Engel.G5} (h : u ∈ D Engel.G5 1) (v : Engel.G5) : Engel.m5 (Engel.cube u v) = 1
+Br4.Engel.reduce_item {r n : ℕ} {a b c : Fin r} {t : Engel.W r} (o : Fin r) (hr : 5 ≤ r)
+  (h : Engel.covers (b :: c :: a :: t)) (eq : 3 + List.length t = n) : Engel.value n a b c t ∈ Engel.names o n
+Br4.Engel.portion_le {r n : ℕ} (o : Fin r) (hr : 5 ≤ r) : Engel.portion r n ≤ Engel.names o n
+Br4.Engel.upper (r n : ℕ) (hr : 5 ≤ r) : Nat.card ↥(Engel.portion r n) ≤ 2 ^ Engel.count r n
+Br4.Engel.outside (r n : ℕ) (hr : 5 ≤ r) (a : n ≠ r) (b : n ≠ r + 1) : Engel.portion r n = ⊥
+Br4.Scalar.compress (s : Scalar.W) :
+  ∃ t ∈ Scalar.patterns (Scalar.occ s),
+    Scalar.Same s t ∧ ∀ (f : Scalar.Test Scalar.Color), Scalar.Stable f → Scalar.spread s f = Scalar.spread t f
+Br4.Scalar.local_formula (s w t : Scalar.W) : Scalar.localSum s w t = Scalar.answer s w t
+Br4.Scalar.sum_block (i j k : ℕ) : Scalar.masks (i + j + k) (Scalar.block i j) = Scalar.parity j
+Br4.Scalar.scalar {r : ℕ} {s w t : List (Fin r)} (p : (s ++ w ++ t).Perm (List.finRange r)) :
+  Scalar.spread w (Scalar.onto fun z => Scalar.functional (s ++ z ++ t)) = Scalar.parity w.length
+Br4.Scalar.norm {r : ℕ} (s w t : Scalar.Letters r) :
+  (List.map (fun z => Scalar.extension (s ++ z ++ t)) (Marks.allocated w)).sum = 0
+Br4.Witness.operator_cube {r : ℕ} (w : Scalar.Letters r) (f : Witness.E r) :
+  (Witness.diff w) ((Witness.diff w) ((Witness.diff w) f)) = 0
+Br4.Witness.Pair.exponent (r : ℕ) : Burnside.ExpFour (Witness.Pair r)
+Br4.Witness.filtered {r n : ℕ} {g : Witness.Pair r} (hg : g ∈ Burnside.L (Witness.Pair r) n) : Witness.Filter n g
+Br4.Witness.stop {r : ℕ} {g : Witness.Pair r} (h : g ∈ Burnside.L (Witness.Pair r) (r + 2)) : g = 1
+Br4.Witness.Setup.eval_item {r s : ℕ} (p : Witness.Setup s r) (a b c : Fin s) (t : Scalar.Letters s)
+  (ht : 2 + List.length t = r) :
+  p.observe (Engel.value (r + 1) a b c t) =
+    p.eval b a (a :: c :: t) + p.eval b a (c :: a :: t) + p.eval b c (a :: a :: t)
+Br4.Witness.vertex_read {r : ℕ} (k i j : Fin r) (t : Scalar.Letters r) (p : (i :: j :: t).Perm (List.finRange r)) :
+  (Witness.allLive k).observe (Engel.value (r + 1) i i j t) = if i = k then 1 else 0
+Br4.Witness.edge_read {r : ℕ} [NeZero r] (k a b c : Fin (r + 1)) (t : Scalar.Letters (r + 1)) (hb : b ≠ k)
+  (p : (b :: c :: a :: t).Perm (List.finRange (r + 1))) :
+  (Witness.pure k).observe (Engel.value (r + 1) a b c t) = if c = k then 1 else 0
+Br4.Witness.vertices (s : ℕ) (hs : 2 ≤ s) : 2 ^ s ≤ Nat.card ↥(Engel.portion s (s + 1))
+Br4.Witness.edges (s : ℕ) (hs : 3 ≤ s) : 2 ^ (s - 1) ≤ Nat.card ↥(Engel.portion s s)
+Br4.Engel.exact_count (s i : ℕ) (hs : 5 ≤ s) : Nat.card ↥(Engel.portion s i) = 2 ^ Engel.count s i
+Br4.Engel.decomposition (s i : ℕ) (hs : 5 ≤ s) : full s i = 2 ^ Engel.count s i * Engel.reduced s i
+Br4.Engel.lambda_class {s : ℕ} (a b c : Fin s) (t : Engel.W s) (p : (a :: b :: c :: t).Perm (List.finRange s)) :
+  have u := Marks.act Burnside.x (Engel.lambdaWord (Burnside.x a) (Burnside.x b) (Burnside.x c)) t;
+  u ∈ Burnside.L (Burnside.B s) (s + 1) ∧ u ∉ Burnside.L (Burnside.B s) (s + 2)
+Br4.Engel.class_bound (s : ℕ) (hs : 3 ≤ s) : s + 2 ≤ Group.nilpotencyClass (Burnside.B s)
+Br4.Engel.joint_factorization (s : ℕ) (hs : 5 ≤ s) : Nat.card ↥(joint s) = 2 ^ (2 * s - 1) * Engel.residualOrder s
+Br4.Engel.pell_reduction (r : ℕ) :
+  (∀ s ≤ r, Nat.card (Burnside.B s) = 2 ^ exponent s) ↔ ∀ s ≤ r, 7 ≤ s → Engel.residualOrder s = 2 ^ (pell (2 * s) / 2)
+Br4.Engel.order_from_residual (r : ℕ) (h : ∀ s ≤ r, 7 ≤ s → Engel.residualOrder s = 2 ^ (pell (2 * s) / 2)) :
+  Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r
+Br4.Probes.unseen_vertex (i : Fin 7) : Probes.vector Burnside.Model.data 8 (Probes.vertexWord i) Probes.tests7 = 0
+Br4.Probes.kernel9 : 2 ^ 7 ≤ Nat.card ↥Probes.probe9.ker
+Br4.support_seven_nine : 2 ^ 2031 ≤ full 7 8
+Br4.large_joint_floor (s : ℕ) (hs : 5 ≤ s) : 2 ^ (3 * s - 2) ≤ Nat.card ↥(joint s)
+Br4.joint_eight_floor : 2 ^ 219 ≤ Nat.card ↥(joint 8)
+Br4.Polar.choices_nodup {s i : ℕ} (p : Fin (i + 1) → Fin s) (z : Inputs s i) : (Polar.choices p z).Nodup
+Br4.Polar.choices_iff {s i : ℕ} (p : Fin (i + 1) → Fin s) (z : Inputs s i) (l : Polar.Letters (i + 1)) :
+  l ∈ Polar.choices p z ↔ List.map p l = Lists.inputsList s i z ∧ List.Perm l (List.finRange (i + 1))
+Br4.Polar.formula {s i : ℕ} (p : Fin (i + 1) → Fin s) (z : Inputs s i) :
+  ↑((Polar.polar p) (entry s i z)) = (List.map (Polar.coord i) (Polar.choices p z)).prod
+Br4.Polar.other {s i : ℕ} (p : Fin (i + 1) → Fin s) (z : Inputs s i)
+  (h : ¬(Lists.inputsList s i z).Perm (List.map p (List.finRange (i + 1)))) : (Polar.polar p) (entry s i z) = 1
+Br4.Polar.mapped_R {s t i : ℕ} (f : Burnside.B s →* Burnside.B t) {x : Burnside.B s} (h : Engel.In (Burnside.B s) i x) :
+  Engel.In (Burnside.B t) i (f x)
+Br4.Polar.annihilate {s i : ℕ} (hi : 4 ≤ i) (p : Fin (i + 1) → Fin s) (v : ↥(layer s i)) (hv : ↑v ∈ Polar.R s i) :
+  (Polar.polar p) v = 1
+Br4.Polar.cardinal (s i : ℕ) : Nat.card (Polar.Space s i) = Engel.reduced s i
+Br4.Polar.onQuotient {s i : ℕ} (hi : 4 ≤ i) (p : Fin (i + 1) → Fin s) : Polar.Space s i →* ↥(Marks.multilinear (i + 1))
+Br4.Polar.profiles_span (s i : ℕ) : iSup Polar.profile = ⊤
+Br4.Polar.cross_zero.{u_1} {s i : ℕ} {H : Type u_1} [CommGroup H] (hi : 4 ≤ i) (p : ↥(Marks.multilinear (i + 1)) →* H)
+  (a b : Polar.Profile s i) (ne : a ≠ b) : Polar.profile b ≤ (Polar.test hi p a).ker
+Br4.Polar.kernel.{u_1} {s i : ℕ} {H : Type u_1} [CommGroup H] (hi : 4 ≤ i) (p : ↥(Marks.multilinear (i + 1)) →* H) :
+  (Polar.collect (Polar.test hi p)).ker = ⨆ a, Polar.profile a ⊓ (Polar.test hi p a).ker
+Br4.Polar.ranks.{u_1} {s i : ℕ} {H : Type u_1} [CommGroup H] (hi : 4 ≤ i) (p : ↥(Marks.multilinear (i + 1)) →* H) :
+  Nat.card ↥(Polar.collect (Polar.test hi p)).range =
+    ∏ a, Nat.card ↥(Subgroup.map (Polar.test hi p a) (Polar.profile a))
+Br4.Polar.reduced_product.{u_1} {s i : ℕ} {H : Type u_1} [CommGroup H] (hi : 4 ≤ i)
+  (p : ↥(Marks.multilinear (i + 1)) →* H) :
+  Engel.reduced s i =
+    (∏ a, Nat.card ↥(Subgroup.map (Polar.test hi p a) (Polar.profile a))) *
+      Nat.card ↥(⨆ a, Polar.profile a ⊓ (Polar.test hi p a).ker)
+Br4.Slide.slide.{u_1} {A : Type u_1} [Group A] {i j k : ℕ} {u b c : A} (e : Burnside.ExpFour A) (hu : u ∈ D A i)
+  (hb : b ∈ D A j) (hc : c ∈ D A k) (x : A) :
+  (Burnside.q (i + j + k + 5)) (Burnside.bracket (Graded.triple x u b) c) =
+    (Burnside.q (i + j + k + 5)) (Graded.triple x (Burnside.bracket u b) c)
+Br4.Slide.ordinary.{u_1} {A : Type u_1} [Group A] {i : ℕ} {u : A} (e : Burnside.ExpFour A) (hu : u ∈ Burnside.L A i)
+  (b x : A) : Engel.In A (i + 3) (Graded.triple x u b)
+Br4.Slide.final_pair.{u_1} {A : Type u_1} [Group A] {i k : ℕ} {u c : A} (e : Burnside.ExpFour A)
+  (hu : u ∈ Burnside.L A (i + 1)) (hc : c ∈ D A k) (x : A) : Engel.In A (i + 1 + k + 3) (Graded.triple x u c)
+Br4.Slide.followed_pair.{u_1} {A : Type u_1} [Group A] {i j k : ℕ} {u b c : A} (e : Burnside.ExpFour A) (hu : u ∈ D A i)
+  (hb : b ∈ D A j) (hc : c ∈ D A k) (x : A) : Engel.In A (i + j + k + 4) (Burnside.bracket (Graded.triple x u b) c)
+Br4.profile_formula.{u_1} {s i : ℕ} {H : Type u_1} [CommGroup H] (hs : 5 ≤ s) (hi : 4 ≤ i)
+  (p : ↥(Marks.multilinear (i + 1)) →* H) :
+  full s i =
+    2 ^ Engel.count s i *
+      ((∏ a, Nat.card ↥(Subgroup.map (Polar.test hi p a) (Polar.profile a))) *
+        Nat.card ↥(⨆ a, Polar.profile a ⊓ (Polar.test hi p a).ker))
+Br4.from_quotient {r : ℕ} (h : QuotientBounds r) : Remaining r
+Br4.quotient_order {r : ℕ} (h : QuotientBounds r) : Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r
+Br4.quotient_factors {r : ℕ} (h : QuotientBounds r) (i : ℕ) :
+  (Burnside.L (Burnside.B r) (i + 1)).relIndex (Burnside.L (Burnside.B r) i) = 2 ^ predicted r (i + 1)
+Br4.rank_seven_total (up : Nat.card (Burnside.B 7) ≤ 2 ^ 123046)
+  (low : ∀ n ∈ openWeights, 2 ^ row 7 n ≤ full 7 (n - 1)) : Nat.card (Burnside.B 7) = 2 ^ 123046
+'Br4.Graded.jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Graded.weighted_cubic_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Graded.sigma_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Engel.deep_general' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Engel.operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Engel.central_degree_two' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Engel.central' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Engel.all_cubes' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Engel.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Engel.derivative' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Engel.triple_in' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Engel.move_first' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Engel.move_last' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Engel.span' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Engel.central_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Engel.reduce_item' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Engel.portion_le' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Engel.upper' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Engel.outside' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Scalar.compress' depends on axioms: [propext, Quot.sound]
+'Br4.Scalar.local_formula' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Scalar.sum_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Scalar.scalar' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Scalar.norm' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Witness.operator_cube' depends on axioms: [propext, Quot.sound]
+'Br4.Witness.Pair.exponent' depends on axioms: [propext, Quot.sound]
+'Br4.Witness.filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Witness.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Witness.Setup.eval_item' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Witness.vertex_read' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Witness.edge_read' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Witness.vertices' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Witness.edges' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Engel.exact_count' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Engel.decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Engel.lambda_class' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Engel.class_bound' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Engel.joint_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Engel.pell_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Engel.order_from_residual' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Probes.unseen_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Probes.kernel9' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.support_seven_nine' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.large_joint_floor' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.joint_eight_floor' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.choices_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.choices_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.mapped_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.annihilate' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.onQuotient' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.profiles_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.cross_zero' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.kernel' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.ranks' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.reduced_product' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Slide.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Slide.ordinary' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Slide.final_pair' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Slide.followed_pair' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.profile_formula' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.from_quotient' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.quotient_order' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.quotient_factors' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.rank_seven_total' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+structure Br4.Polar.PathRanks (r : ℕ) : Prop
+number of parameters: 1
+fields:
+  Br4.Polar.PathRanks.detectedSize : ∀ (s : ℕ),
+      7 ≤ s →
+        s ≤ r →
+          ∀ (i : ℕ) (_hi : 8 ≤ i),
+            s ≤ i + 1 →
+              i + 1 ≤ 3 * s - 1 →
+                ∀ (p : Polar.Profile s i),
+                  Polar.admissible p → Polar.viewSize ⋯ p = 2 ^ Polar.atProfile Polar.detected p
+  Br4.Polar.PathRanks.jointKernel : ∀ (s : ℕ),
+      7 ≤ s →
+        s ≤ r →
+          ∀ (i : ℕ) (_hi : 8 ≤ i),
+            s ≤ i + 1 →
+              i + 1 ≤ 3 * s - 1 → Nat.card ↥(Polar.collective s ⋯) = 2 ^ Polar.aggregate s (i + 1) Polar.hidden
+constructor:
+  Br4.Polar.PathRanks.mk {r : ℕ}
+    (detectedSize :
+      ∀ (s : ℕ),
+        7 ≤ s →
+          s ≤ r →
+            ∀ (i : ℕ) (_hi : 8 ≤ i),
+              s ≤ i + 1 →
+                i + 1 ≤ 3 * s - 1 →
+                  ∀ (p : Polar.Profile s i),
+                    Polar.admissible p → Polar.viewSize ⋯ p = 2 ^ Polar.atProfile Polar.detected p)
+    (jointKernel :
+      ∀ (s : ℕ),
+        7 ≤ s →
+          s ≤ r →
+            ∀ (i : ℕ) (_hi : 8 ≤ i),
+              s ≤ i + 1 →
+                i + 1 ≤ 3 * s - 1 → Nat.card ↥(Polar.collective s ⋯) = 2 ^ Polar.aggregate s (i + 1) Polar.hidden) :
+    Polar.PathRanks r
+def Br4.Polar.PathUpper : ℕ → Prop :=
+fun s =>
+  ∀ (i : ℕ) (hi : 4 ≤ i),
+    i < 3 * s →
+      ∀ (p : Polar.Profile s i), Polar.admissible p → Polar.viewSize hi p ≤ 2 ^ Polar.atProfile Polar.detected p
+structure Br4.NextMark.Paired {i s : ℕ} (p : NextMark.Mark i → Fin s) (P : NextMark.Chart i) : Type
+number of parameters: 4
+fields:
+  Br4.NextMark.Paired.mate : NextMark.Mark i → NextMark.Mark i
+  Br4.NextMark.Paired.inv : Function.Involutive self.mate
+  Br4.NextMark.Paired.block : ∀ (a : NextMark.Mark i), p (self.mate a) = p a
+  Br4.NextMark.Paired.active : ∃ a, self.mate a ≠ a
+  Br4.NextMark.Paired.fixed : ∀ (a : NextMark.Mark i), self.mate a = a ↔ NextMark.tokenOf P a = none
+  Br4.NextMark.Paired.line : (↑P).output = none
+constructor:
+  Br4.NextMark.Paired.mk {i s : ℕ} {p : NextMark.Mark i → Fin s} {P : NextMark.Chart i}
+    (mate : NextMark.Mark i → NextMark.Mark i) (inv : Function.Involutive mate)
+    (block : ∀ (a : NextMark.Mark i), p (mate a) = p a) (active : ∃ a, mate a ≠ a)
+    (fixed : ∀ (a : NextMark.Mark i), mate a = a ↔ NextMark.tokenOf P a = none) (line : (↑P).output = none) :
+    NextMark.Paired p P
+Br4.Forms.four_slots.{u} {A : Type u} [Group A] (e : Burnside.ExpFour A) (x : A) (u : Forms.Slot A) (l : Forms.W A)
+  (h : 4 ≤ List.count (Forms.letter x) l) : Engel.In A (u.idx + Forms.cost l) (Marks.act Forms.Slot.val u.val l)
+Br4.Forms.four_comb.{u_1, u_2} {A : Type u_1} {I : Type u_2} [Group A] [DecidableEq I] (e : Burnside.ExpFour A)
+  (f : I → A) (a x : I) (t : List I) (h : 4 ≤ List.count x (a :: t)) : Engel.In A t.length (Marks.act f (f a) t)
+Br4.Polar.four_word {s i : ℕ} (z : Inputs s i) (a : Fin s) (h : 4 ≤ List.count a (Lists.inputsList s i z)) :
+  Engel.In (Burnside.B s) i (word s i z)
+Br4.Polar.four_profile {s i : ℕ} (p : Polar.Profile s i) (a : Fin s) (h : 4 ≤ Multiset.count a ↑p) : Polar.profile p = ⊥
+Br4.Polar.four_in_group {s i : ℕ} (hs : 5 ≤ s) (z : Polar.FullInput s i) (a : Fin s)
+  (h : 4 ≤ List.count a (Lists.inputsList s i ↑z)) : word s i ↑z ∈ Burnside.L (Burnside.B s) (i + 1)
+Br4.Polar.bad_zero {s i : ℕ} (p : Polar.Profile s i) (h : ¬Polar.admissible p) : Polar.profile p = ⊥
+Br4.Polar.full_high {s i : ℕ} (h : 3 * s < i + 1) : full s i = 1
+Br4.Polar.class_upper (s : ℕ) : Group.nilpotencyClass (Burnside.B s) ≤ 3 * s
+Br4.Block.checked_zero.{u_1, u_2} {I : Type u_1} {D : Type u_2} [DecidableEq I] [CommGroup D]
+  (b : Block.Symbol → List I) (f : Marks.E I D) (zero : ∀ (w : Block.W), Block.bad w = true → Block.read b f w = 1)
+  (sym : ∀ (w : List Block.Symbol), Block.read b f (List.map Block.flip w) = Block.read b f w) (seq : List Block.Cut)
+  (w : Block.W) (cert : Block.check seq w = true) : Block.read b f w = 1
+Br4.PairSpaces.kernel_eq {n : ℕ} {x y : Fin (n + 1)} (hn : 4 ≤ n) (hx : x ∈ Cubic.letters n) (hy : y ∈ Cubic.letters n)
+  (ne : x ≠ y) : (PairSpaces.read x y).ker = PairSpaces.K x y
+Br4.PairSpaces.endEquiv {n : ℕ} {x y : Fin (n + 1)} (hn : 4 ≤ n) (hx : x ∈ Cubic.letters n) (hy : y ∈ Cubic.letters n)
+  (ne : x ≠ y) : PairSpaces.T n ⧸ PairSpaces.K x y ≃* PairSpaces.B
+Br4.PairSpaces.end_index {n : ℕ} {x y : Fin (n + 1)} (hn : 4 ≤ n) (hx : x ∈ Cubic.letters n) (hy : y ∈ Cubic.letters n)
+  (ne : x ≠ y) : (PairSpaces.K x y).index = 2
+Br4.PairSpaces.merge.{u_1} {A : Type u_1} {C : Type} [Group A] [CommGroup C] {n : ℕ} {x y : Fin (n + 1)}
+  (e : Burnside.ExpFour A) (F : Forms.Form A C) (u : Forms.Slot A) (p : Fin (n + 1) → Forms.Slot A) {a : A} (hn : 4 ≤ n)
+  (hx : x ∈ Cubic.letters n) (hy : y ∈ Cubic.letters n) (ne : x ≠ y) (ha : p x = Forms.letter a)
+  (hb : p y = Forms.letter a) :
+  (PairSpaces.read x y).ker ≤ Subgroup.comap (PairSpaces.eval e F u p) (PairSpaces.squares e F u p x y a)
+Br4.Plane.context_zero {s : Plane.Env} {x y : Plane.Token} {l w r : Plane.Seq}
+  (h : Plane.Good s (x :: y :: (l ++ w ++ r))) : Plane.sumCtx s x y l w r = 0
+Br4.Plane.allowed {n : ℕ} (P : Plane.Diagram n) : Marks.allowed (Cubic.letters n) (Plane.test P)
+Br4.Plane.read_layer {n : ℕ} (h : 1 ≤ n) (p : Plane.Diagram n) {l : Cubic.W n} (hl : List.Perm l (Cubic.letters n)) :
+  (Plane.onLayer h) ((Cubic.equivalence n h) (PairSpaces.atom l)) p = Plane.test p l
+Br4.Plane.size {n : ℕ} (h : 1 ≤ n) : full (n + 1) n = Nat.card ↥(Plane.visible n) * Nat.card ↥(Plane.invisible n)
+Br4.Plane.split_any {s : Plane.Env} {l : Plane.Seq} {x : Plane.Token} (h : Plane.Good s (x :: l)) :
+  Nonempty (Plane.Split s x l)
+Br4.Plane.Fresh.retrieve_col {I : Type} [DecidableEq I] {x y : I} {l a b : List I} (h : Plane.Fresh x y l)
+  (q : (a ++ b).Perm l) :
+  h.retrieve (h.D (Plane.column (x :: y :: l) (a ++ x :: y :: b))) = Plane.column (x :: l) (a ++ x :: b)
+Br4.Plane.Fresh.trace_U {I : Type} [DecidableEq I] {x y z : I} {l a : List I} (h : Plane.Fresh x y l)
+  (q : (a ++ [z]).Perm l) : h.trace (Plane.U (x :: y :: l) a x y z) = Plane.column l (a ++ [z])
+Br4.Plane.Fresh.base_bound {I : Type} [DecidableEq I] {x y : I} {l : List I} (h : Plane.Fresh x y l) (ne : l ≠ []) :
+  Nat.card ↥(Plane.span l) * Nat.card ↥(Plane.span (x :: l)) * Nat.card ↥(Plane.span (x :: l)) ≤
+    Nat.card ↥(Plane.span (x :: y :: l))
+Br4.Plane.Fresh.cuts {I : Type} [DecidableEq I] {x y i j : I} {l a : List I} (h : Plane.Fresh x y l)
+  (q : (i :: a ++ [j]).Perm (x :: y :: l)) :
+  Plane.both (Plane.ports l) (Plane.term x y (i :: a ++ [j])) =
+    ↑(l.length + 1) * Plane.event (i :: a ++ [j]) (Plane.simple x y)
+Br4.Plane.Fresh.factor {I : Type} [DecidableEq I] {x y : I} {l : List I} (h : Plane.Fresh x y l)
+  (even : l.length % 2 = 0) {v : Plane.Vector (x :: y :: l)} (m : v ∈ Plane.span (x :: y :: l)) :
+  h.psi (h.D v) = h.ends v
+Br4.Plane.Fresh.two_more {I : Type} [DecidableEq I] {x y : I} {l : List I} (h : Plane.Fresh x y l) (big : 2 ≤ l.length)
+  (even : l.length % 2 = 0) :
+  Nat.card ↥(Plane.span l) * Nat.card ↥(Plane.span (x :: l)) * Nat.card ↥(Plane.span (x :: l)) * 2 * 2 ≤
+    Nat.card ↥(Plane.span (x :: y :: l))
+Br4.Plane.span_lower {I : Type} [DecidableEq I] (l : List I) (nd : l.Nodup) :
+  2 ^ b (l.length + 1) ≤ Nat.card ↥(Plane.span l)
+Br4.Plane.visible_lower (n : ℕ) : 2 ^ b (n + 1) ≤ Nat.card ↥(Plane.visible n)
+Br4.Plane.multilinear_lower (n : ℕ) (hn : 1 ≤ n) : 2 ^ b (n + 1) ≤ full (n + 1) n
+Br4.Plane.diagonal_nine_floor : 2 ^ 492 ≤ full 9 8
+Br4.pell_order_lower (r : ℕ) : 2 ^ binom pellBound r ≤ Nat.card (Burnside.B r)
+Br4.Polar.least_root {s i : ℕ} (a : Polar.Profile s i) (j : Fin s) :
+  Multiset.count (Polar.plan a 0) ↑a ≤ Multiset.count j ↑a
+Br4.Polar.reindex (s i : ℕ) (f : Polar.Labels s → Polar.Labels s → ℕ) :
+  ∑ p ∈ Polar.bounded s i, f (Polar.ordinary p) (Polar.doubles p) = ∑ z ∈ Polar.layerShapes s i, f z.fst z.snd
+Br4.Polar.grouped (s i : ℕ) (f : Polar.Contribution) :
+  ∑ p ∈ Polar.bounded s i, Polar.atProfile f p = Polar.aggregate s (i + 1) (Polar.timesChoices f)
+Br4.Polar.row_split {s : ℕ} (hs : 4 ≤ s) (i : ℕ) :
+  row s (i + 1) =
+    Engel.count s i +
+      (∑ p ∈ Polar.bounded s i, Polar.atProfile Polar.detected p + Polar.aggregate s (i + 1) Polar.hidden)
+Br4.Polar.path_formula {s i : ℕ} (hs : 5 ≤ s) (hi : 4 ≤ i) :
+  full s i = 2 ^ Engel.count s i * ((∏ p ∈ Polar.bounded s i, Polar.viewSize hi p) * Nat.card ↥(Polar.collective s hi))
+Br4.Polar.order_of_paths {r : ℕ} (h : Polar.PathRanks r) :
+  Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r
+Br4.Plane.Double.lower {I J : Type} [DecidableEq I] [DecidableEq J] {x y : I} {l : List I} {f : I → J}
+  (h : Plane.Double x y l f) : Nat.card ↥(Plane.bundles (x :: l) f) ≤ Nat.card ↥(Plane.bundles (x :: y :: l) f)
+Br4.Plane.Three.recover_six {I J : Type} [DecidableEq I] {x y z : I} {l w : List I} {f : I → J}
+  (h : Plane.Three x y z l f) {a : I} (q : (a :: w).Perm l) :
+  h.recover (∏ u ∈ Plane.six x y z, Plane.column (x :: y :: z :: l) (Plane.around (a :: w) u)) = Plane.column l (a :: w)
+Br4.Plane.Three.lower {I J : Type} [DecidableEq I] [DecidableEq J] {x y z : I} {l : List I} {f : I → J}
+  (h : Plane.Three x y z l f) (ne : l ≠ []) :
+  Nat.card ↥(Plane.bundles l f) ≤ Nat.card ↥(Plane.bundles (x :: y :: z :: l) f)
+Br4.Plane.bundles_lower {I J : Type} [DecidableEq I] [DecidableEq J] (l : List I) (f : I → J) (nd : l.Nodup)
+  (bd : Plane.bounded (List.map f l)) (pos : 0 < (Plane.light (List.map f l)).card) :
+  2 ^ b ((Plane.light (List.map f l)).card + 1) ≤ Nat.card ↥(Plane.bundles l f)
+Br4.Polar.read_expansion {s i : ℕ} (hi : 4 ≤ i) (p : Polar.Profile s i) (z : Polar.FullInput s i) :
+  (Polar.inspect hi p) (Polar.generator z) =
+    ∏ w ∈ Plane.lifts (List.finRange (i + 1)) (Polar.plan p) (Lists.inputsList s i ↑z), Polar.reading hi w
+Br4.Polar.double_in {s i : ℕ} (hi : 4 ≤ i) {p : Polar.Profile s i} {y : Fin (i + 1)} {l : Polar.Letters (i + 1)}
+  (q : (y :: l).Perm (Cubic.letters i)) (h : Plane.Double 0 y l (Polar.plan p)) :
+  Plane.bundles l (Polar.plan p) ≤
+    Subgroup.map ((Plane.recoverRoot ⋯).comp (Plane.reindex q)) (Subgroup.map (Polar.inspect hi p) (Polar.profile p))
+Br4.Polar.profile_lower {s i : ℕ} (hi : 4 ≤ i) (p : Polar.Profile s i) (h : Polar.admissible p) :
+  2 ^ b (Polar.ordinary p).card ≤ Polar.viewSize hi p
+Br4.Plane.Fresh.closed_sum {I : Type} [DecidableEq I] {x y : I} {l : List I} (h : Plane.Fresh x y l) :
+  (Plane.allEnds ⋯) (Plane.closedColumn l) = Multiplicative.ofAdd (1 + ↑(l.length + 1))
+Br4.Plane.Fresh.outside_span {I : Type} [DecidableEq I] {x y : I} {l : List I} (h : Plane.Fresh x y l)
+  (big : 2 ≤ l.length) (even : (l.length + 1) % 2 = 0) : Plane.closedColumn l ∉ Plane.span l
+Br4.Plane.Three.bonus {I J : Type} [DecidableEq I] [DecidableEq J] {x y z : I} {l : List I} {f : I → J}
+  (h : Plane.Three x y z l f) (nd : (List.map f l).Nodup) (big : 2 ≤ l.length) (even : (l.length + 1) % 2 = 0) :
+  2 ^ (b (l.length + 1) + 1) ≤ Nat.card ↥(Plane.bundles (x :: y :: z :: l) f)
+Br4.Plane.Double.bonus {I J : Type} [DecidableEq I] [DecidableEq J] {x y : I} {l : List I} {f : I → J}
+  (h : Plane.Double x y l f) (nd : (List.map f l).Nodup) (big : 2 ≤ l.length) (even : l.length % 2 = 0) :
+  2 ^ (b (l.length + 2) + 1) ≤ Nat.card ↥(Plane.bundles (x :: y :: l) f)
+Br4.Plane.bundles_extra {I J : Type} [DecidableEq I] [DecidableEq J] (l : List I) (f : I → J) (nd : l.Nodup)
+  (bd : Plane.bounded (List.map f l)) (big : 4 ≤ (Plane.light (List.map f l)).card + 1)
+  (even : ((Plane.light (List.map f l)).card + 1) % 2 = 0) (rep : ¬(List.map f l).Nodup) :
+  2 ^ (b ((Plane.light (List.map f l)).card + 1) + 1) ≤ Nat.card ↥(Plane.bundles l f)
+Br4.Polar.detected_lower {s i : ℕ} (hi : 4 ≤ i) (p : Polar.Profile s i) (h : Polar.admissible p) :
+  2 ^ Polar.atProfile Polar.detected p ≤ Polar.viewSize hi p
+Br4.Polar.visible_lower {s i : ℕ} (hs : 5 ≤ s) (hi : 4 ≤ i) : 2 ^ Polar.visibleRow s i ≤ full s i
+Br4.Polar.remaining_bits {s : ℕ} (hs : 4 ≤ s) (i : ℕ) :
+  row s (i + 1) = Polar.visibleRow s i + Polar.aggregate s (i + 1) Polar.hidden
+Br4.Polar.total_hidden (s : ℕ) (hs : 5 ≤ s) :
+  ∑ i ∈ Finset.range (3 * s), Polar.aggregate s (i + 1) Polar.hidden = Polar.gap s
+Br4.Polar.visible_total (s : ℕ) (hs : 5 ≤ s) :
+  ∑ i ∈ Finset.range (3 * s), Polar.visibleRow s i + Polar.gap s = supportTotal s
+Br4.Polar.guaranteed_joint (s : ℕ) : 2 ^ Polar.guaranteed s ≤ Nat.card ↥(joint s)
+Br4.Polar.seven_deficits :
+  List.map (fun n => row 7 n - Polar.better7 (n - 1)) openWeights = [1, 28, 35, 7] ∧ supportTotal 7 = 40333 + 71
+Br4.Polar.order_lower (r : ℕ) : 2 ^ binom Polar.guaranteed r ≤ Nat.card (Burnside.B r)
+Br4.Polar.order_deficit (r : ℕ) : 4 * exponent r ≤ 4 * binom Polar.guaranteed r + (4 ^ r + 3 * 2 ^ r)
+Br4.Polar.rank7_lower : 2 ^ 122975 ≤ Nat.card (Burnside.B 7)
+Br4.Polar.rank8_lower : 2 ^ 835015 ≤ Nat.card (Burnside.B 8)
+Br4.Polar.rank9_lower : 2 ^ 5687342 ≤ Nat.card (Burnside.B 9)
+Br4.Polar.top_lower (s : ℕ) (h : 5 ≤ s) : 2 ^ s.choose 2 ≤ full s (3 * s - 3)
+Br4.Polar.class_interval (s : ℕ) (hs : 5 ≤ s) :
+  3 * s - 2 ≤ Group.nilpotencyClass (Burnside.B s) ∧ Group.nilpotencyClass (Burnside.B s) ≤ 3 * s
+Br4.Polar.seven_class : 19 ≤ Group.nilpotencyClass (Burnside.B 7) ∧ Group.nilpotencyClass (Burnside.B 7) ≤ 21
+Br4.NextMark.extract_mul {r i : ℕ} {u v : Burnside.B r} (hi : 1 ≤ i) (k : ℕ) (hu : u ∈ Burnside.L (Burnside.B r) i)
+  (hv : v ∈ Burnside.L (Burnside.B r) i) :
+  (Burnside.q (i + 2)) (NextMark.extract r k (u * v)) =
+    (Burnside.q (i + 2)) (NextMark.extract r k u) * (Burnside.q (i + 2)) (NextMark.extract r k v)
+Br4.NextMark.criterion.{u_1} {s i : ℕ} {H : Type u_1} [CommGroup H] (hi : 1 ≤ i) (p : Fin (i + 2) → Fin s)
+  (ψ : ↥(Marks.multilinear (i + 2)) →* H) :
+  (Lists.projectLayer s i).ker ≤ (ψ.comp (NextMark.expand hi p)).ker ↔ NextMark.kills p ψ
+Br4.NextMark.evaluate.{u_1} {s i : ℕ} {H : Type u_1} [CommGroup H] (hi : 1 ≤ i) {p : Fin (i + 2) → Fin s}
+  {ψ : ↥(Marks.multilinear (i + 2)) →* H} (h : NextMark.kills p ψ) (u : ↥(Burnside.L (Burnside.B s) i)) :
+  (NextMark.descend hi h) ((Lists.projectLayer s i) u) = ψ (NextMark.component (i + 1) ((Polar.expand p) ↑u))
+Br4.NextMark.any_word {i : ℕ} (hi : 4 ≤ i) (P : NextMark.Chart i) {w : NextMark.Word i}
+  (q : List.Perm w (List.finRange (i + 1))) :
+  Multiplicative.toAdd (Polar.reading hi w P) = Plane.total (↑P).vars fun c => NextMark.combValue P c w
+Br4.NextMark.Paired.zero {i s : ℕ} {p : NextMark.Mark i → Fin s} {P : NextMark.Chart i} (h : NextMark.Paired p P)
+  (u : Plane.Env) (v : List (Fin s)) :
+  ∑ w ∈ Plane.lifts (List.finRange (i + 1)) p v, NextMark.combValue P (Plane.color u) w = 0
+Br4.NextMark.by_color {i s : ℕ} (hi : 4 ≤ i) (p : NextMark.Mark i → Fin s) (P : NextMark.Chart i) (z : Inputs s i) :
+  Multiplicative.toAdd ((NextMark.read hi P) ((Polar.polar p) (entry s i z))) =
+    ∑ r ∈ Finset.powerset (↑P).vars,
+      ∑ w ∈ Plane.lifts (List.finRange (i + 1)) p (Lists.inputsList s i z), NextMark.combValue P (Plane.color r) w
+Br4.NextMark.Paired.kills_next {i s : ℕ} (hi : 3 ≤ i) {p : NextMark.Mark (i + 1) → Fin s} {P : NextMark.Chart (i + 1)}
+  (h : NextMark.Paired p P) : NextMark.kills p (NextMark.read ⋯ P)
+Br4.NextMark.Paired.on_element {i s : ℕ} (hi : 3 ≤ i) {p : NextMark.Mark (i + 1) → Fin s} {P : NextMark.Chart (i + 1)}
+  (h : NextMark.Paired p P) (u : ↥(Burnside.L (Burnside.B s) i)) :
+  (NextMark.Paired.test hi h) ((Lists.projectLayer s i) u) =
+    (NextMark.read ⋯ P) (NextMark.component (i + 1) ((Polar.expand p) ↑u))
+Br4.NextMark.Paired.detect {i s : ℕ} (hi : 3 ≤ i) {p : NextMark.Mark (i + 1) → Fin s} {P : NextMark.Chart (i + 1)}
+  (h : NextMark.Paired p P) {u : Burnside.B s} (m : u ∈ Burnside.L (Burnside.B s) i)
+  (ne : (NextMark.read ⋯ P) (NextMark.component (i + 1) ((Polar.expand p) u)) ≠ 1) :
+  u ∉ Burnside.L (Burnside.B s) (i + 1)
+Br4.Polar.factor_bound {s : ℕ} (hs : 5 ≤ s) (i : ℕ) : 2 ^ Polar.visibleRow s i * Polar.kernelOrder s i ≤ full s i
+Br4.Polar.joint_with_kernel {s : ℕ} (hs : 5 ≤ s) :
+  2 ^ (supportTotal s - Polar.gap s) * Polar.kernelProduct s ≤ Nat.card ↥(joint s)
+Br4.Polar.support_iff {s : ℕ} (hs : 5 ≤ s) (up : Polar.PathUpper s) :
+  Nat.card ↥(joint s) = 2 ^ supportTotal s ↔ Polar.kernelProduct s = 2 ^ Polar.gap s
+Br4.Polar.order_iff (r : ℕ) (up : ∀ s ≤ r, 7 ≤ s → Polar.PathUpper s) :
+  (∀ n ≤ r, Nat.card (Burnside.B n) = 2 ^ exponent n) ↔ ∀ s ≤ r, 7 ≤ s → Polar.kernelProduct s = 2 ^ Polar.gap s
+Br4.Polar.order (r : ℕ) (up : ∀ s ≤ r, 7 ≤ s → Polar.PathUpper s)
+  (kernels : ∀ s ≤ r, 7 ≤ s → Polar.kernelProduct s = 2 ^ Polar.gap s) :
+  Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r
+'Br4.Forms.four_slots' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Forms.four_comb' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.four_word' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.four_profile' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.four_in_group' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.bad_zero' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.full_high' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.class_upper' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Block.checked_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.PairSpaces.kernel_eq' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.PairSpaces.endEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.PairSpaces.end_index' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.PairSpaces.merge' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Plane.context_zero' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Plane.allowed' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Plane.read_layer' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Plane.size' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Plane.split_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.Fresh.retrieve_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.Fresh.trace_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.Fresh.base_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.Fresh.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.Fresh.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.Fresh.two_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.span_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.visible_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Plane.multilinear_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Plane.diagonal_nine_floor' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.pell_order_lower' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.least_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.row_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.path_formula' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.order_of_paths' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Plane.Double.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.Three.recover_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.Three.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.bundles_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.read_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.double_in' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.profile_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Plane.Fresh.closed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.Fresh.outside_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.Three.bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.Double.bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Plane.bundles_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.detected_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.visible_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.remaining_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.total_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.visible_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.guaranteed_joint' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.seven_deficits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.order_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.order_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.rank7_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.rank8_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.rank9_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.top_lower' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.class_interval' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.seven_class' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.extract_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.NextMark.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.NextMark.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.NextMark.any_word' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.Paired.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.NextMark.by_color' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.Paired.kills_next' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.Paired.on_element' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.Paired.detect' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.factor_bound' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.joint_with_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.support_iff' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.order_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.order' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+structure Br4.RepeatedBounds (r : ℕ) : Prop
+number of parameters: 1
+fields:
+  Br4.RepeatedBounds.upper : ∀ (s : ℕ),
+      7 ≤ s → s ≤ r → ∀ (n : ℕ), 9 ≤ n → s < n → n ≤ 3 * s - 1 → full s (n - 1) ≤ 2 ^ row s n
+  Br4.RepeatedBounds.lower : ∀ (s : ℕ),
+      7 ≤ s → s ≤ r → ∀ (n : ℕ), 9 ≤ n → s < n → n ≤ 3 * s - 2 → 2 ^ row s n ≤ full s (n - 1)
+constructor:
+  Br4.RepeatedBounds.mk {r : ℕ}
+    (upper : ∀ (s : ℕ), 7 ≤ s → s ≤ r → ∀ (n : ℕ), 9 ≤ n → s < n → n ≤ 3 * s - 1 → full s (n - 1) ≤ 2 ^ row s n)
+    (lower : ∀ (s : ℕ), 7 ≤ s → s ≤ r → ∀ (n : ℕ), 9 ≤ n → s < n → n ≤ 3 * s - 2 → 2 ^ row s n ≤ full s (n - 1)) :
+    RepeatedBounds r
+Br4.LV.Insertion.join_plus {I : Type} [DecidableEq I] {x y : I} {l : List I} {u : LV.V I} (h : LV.Insertion x y l)
+  (m : u ∈ LV.plus l) : (LV.j x y) u ∈ LV.plus (y :: l) ⊔ LV.S x y (y :: l)
+Br4.LV.Insertion.split_rel {I : Type} [DecidableEq I] {x y : I} {l : List I} {u : LV.V I} (h : LV.Insertion x y l)
+  (m : u ∈ LV.rel l) : (LV.phi x y) u ∈ LV.plus (y :: l)
+Br4.LV.Pair.delta {I : Type} [DecidableEq I] {x y : I} {l w : List I} {u : LV.V I} (p : LV.Pair x y l)
+  (big : 4 ≤ l.length) (q : (x :: y :: w).Perm l) (m : u ∈ LV.words l) :
+  (LV.diff x y) u + (LV.ends x y) u • (LV.diff x y) (LV.wt (x :: w ++ [y])) ∈ LV.plus l ⊔ LV.splitSpace x y l
+Br4.LV.Pair.end_decomp {I : Type} [DecidableEq I] {x y : I} {l w : List I} {u : LV.V I} (p : LV.Pair x y l)
+  (q : (x :: y :: w).Perm l) (m : u ∈ LV.words l) : u + (LV.ends x y) u • LV.wt (x :: w ++ [y]) ∈ LV.plus l ⊔ LV.K x y l
+Br4.Patch.cycle_ok : Patch.checkCycle = true
+Br4.Patch.sep_ok : Patch.checkSep = true
+Br4.Patch.mod_ok : Patch.checkMod = true
+Br4.Patch.Policy.insert_norm {I : Type} [DecidableEq I] {x y z : I} {w : List I} {f : LV.Reading I}
+  (h : Patch.Policy x y true f) (a : z ≠ x) (b : z ≠ y) (g : Block.Apart x y w) :
+  (LV.evaluate f) (LV.power (LV.inc w + (Patch.hole x y z + (LV.times (LV.inc w)) (Patch.hole x y z)))) = 0
+Br4.LV.TwoNew.descends {I : Type} [DecidableEq I] {x y : I} {l : List I} {u : LV.V I} (h : LV.TwoNew x y l)
+  (m : u ∈ LV.rel l) : (LV.front x y) u ∈ LV.floorJ x y (x :: y :: l)
+Br4.LV.TwoNew.cyclic {I : Type} [DecidableEq I] {x y : I} {l : List I} {u : LV.V I} (h : LV.TwoNew x y l)
+  (m : u ∈ LV.cycles l) : (LV.frame [x] [y]) u + (LV.front x y) (LV.rev u) ∈ LV.floorJ x y (x :: y :: l)
+Br4.LV.Pair.odd_diff {I : Type} [DecidableEq I] {x y : I} {l : List I} {u : LV.V I} (p : LV.Pair x y l)
+  (even : l.length % 2 = 0) (m : u ∈ LV.words l) (n : (LV.diff x y) u ∈ LV.Q l) : (LV.ends x y) u = 0
+Br4.LV.Insertion.iff_Q {I : Type} [DecidableEq I] {x y : I} {l : List I} {u : LV.V I} (h : LV.Insertion x y l)
+  (m : u ∈ LV.words l) : (LV.phi x y) u ∈ LV.Q (y :: l) ↔ u ∈ LV.Q l
+Br4.LV.rot_rel {I : Type} [DecidableEq I] {z : I} {l : List I} {u : LV.V I} (nd : l.Nodup) (m : z ∈ l)
+  (h : u ∈ LV.rel l) : (LV.rot z) u ∈ LV.rel l
+Br4.LV.rot_Q {I : Type} {z : I} {l : List I} {u : LV.V I} [DecidableEq I] (nd : l.Nodup) (m : z ∈ l) (k : u ∈ LV.Q l) :
+  (LV.rot z) u ∈ LV.Q l
+Br4.LV.Pair.at_ends {I : Type} [DecidableEq I] {x y : I} {l : List I} (p : LV.Pair x y l)
+  (j : LV.Q l ≤ LV.floorJ x y l) : LV.Q l ≤ LV.rel l ⊔ LV.endParts l
+Br4.LV.InJ.cyclic {I : Type} [DecidableEq I] {l : List I} (h : LV.InJ l) (n : l.Nodup) (big : 3 ≤ l.length) :
+  LV.Cyclic l
+Br4.LV.InJ.action {I : Type} [DecidableEq I] {l : List I} {u : LV.V I} (h : LV.InJ l) (n : l.Nodup) (big : 2 ≤ l.length)
+  (m : u ∈ LV.Q l) (z : I) (off : z ∉ l) :
+  LV.op ((LV.dyn z) u) = LV.op ((LV.times (LV.wt [z])) (LV.rev u) + (LV.times u) (LV.wt [z]))
+Br4.LV.alternating {I : Type} [DecidableEq I] {l : List I} {n : ℕ} (len : l.length = n + 1) (big : 4 ≤ n) (h : LV.InJ l)
+  (ih : LV.FixedAt I n) : LV.Alt l
+Br4.LV.stable {I : Type} [DecidableEq I] {l : List I} (nd : l.Nodup) (pos : 1 ≤ l.length) : LV.Stable l
+Br4.LV.separated_kernel {I : Type} [DecidableEq I] {x y : I} {l : List I} (h : LV.TwoNew x y l) (ne : l ≠ []) :
+  LV.words l ⊓ Submodule.comap (LV.front x y) (LV.floorJ x y (x :: y :: l)) = LV.Q l
+Br4.LV.separated_image {I : Type} [DecidableEq I] {x y : I} {l : List I} (h : LV.TwoNew x y l) (ne : l ≠ []) :
+  Submodule.map (LV.front x y) (LV.words l) ⊔ LV.floorJ x y (x :: y :: l) =
+    LV.rel (x :: y :: l) ⊔ LV.K x y (x :: y :: l)
+Br4.LV.split_kernel {I : Type} [DecidableEq I] {x y : I} {l : List I} {u : LV.V I} (h : LV.Insertion x y l)
+  (m : u ∈ LV.words l) : (LV.phi x y) u ∈ LV.rel (y :: l) ↔ u ∈ LV.Q l
+Br4.LV.split_trivial {I : Type} [DecidableEq I] {x y : I} {l : List I} {u : LV.V I} (p : LV.Pair x y l)
+  (m : u ∈ LV.splitSpace x y l) (k : u ∈ LV.Q l) : u ∈ LV.rel l
+Br4.LV.odd_injective {I : Type} [DecidableEq I] {x y : I} {l : List I} {u : LV.V I} (p : LV.Pair x y l)
+  (even : l.length % 2 = 0) (big : 4 ≤ l.length) (m : u ∈ LV.S x y l) (k : u ∈ LV.Q l) : u ∈ LV.rel l
+Br4.Compare.on_Q {I : Type} [DecidableEq I] {l o : List I} {u : LV.V I} (nd : l.Nodup) (m : u ∈ LV.Q l) (p : o.Perm l) :
+  (Compare.B l) u = (Compare.B o) u ∧ (Compare.L l) u = (Compare.L o) u
+Br4.Compare.insert_read {I : Type} [DecidableEq I] {o : List I} {x y : I} {v : LV.V I} (h : LV.TwoNew x y o)
+  (m : v ∈ LV.words (x :: o)) (big : 2 ≤ o.length) :
+  (Compare.B (o ++ [x, y])) ((LV.j x y) v) = (Compare.B (o ++ [x])) v ∧
+    (Compare.L (o ++ [x, y])) ((LV.j x y) v) = (Compare.L (o ++ [x])) v + (Compare.B (o ++ [x])) v
+Br4.Compare.table {I : Type} [DecidableEq I] {o w : List I} (nd : o.Nodup) (big : 3 ≤ o.length) (q : w.Perm o) :
+  (Compare.B o) (LV.cubic w) = Compare.bVal o.length ∧ (Compare.L o) (LV.cubic w) = Compare.lVal o.length
+Br4.Compare.plus_zero {I : Type} [DecidableEq I] {o : List I} {v : LV.V I} (nd : o.Nodup) (big : 3 ≤ o.length)
+  (m : v ∈ LV.plus o) : (Compare.B o) v = 0 ∧ (Compare.L o) v = 0
+Br4.LV.split_plus {I : Type} [DecidableEq I] {l : List I} {x y : I} {u : LV.V I} (h : LV.Insertion x y l)
+  (m : u ∈ LV.Q l) : (LV.phi x y) u ∈ LV.plus (y :: l)
+Br4.LV.split_disjoint {I : Type} [DecidableEq I] {l : List I} {x y : I} {u : LV.V I} (p : LV.Pair x y l)
+  (m : u ∈ LV.splitSpace x y l) (h : u ∈ LV.Q l) : u ∈ LV.plus l
+Br4.LV.Pair.odd_plus {I : Type} [DecidableEq I] {x y : I} {l : List I} {v : LV.V I} (p : LV.Pair x y l)
+  (big : 4 ≤ l.length) (even : l.length % 2 = 0) (m : v ∈ LV.S x y l) (n : v ∈ LV.Q l) : v ∈ LV.plus l
+Br4.LV.Pair.plus_fixed {I : Type} [DecidableEq I] {x y : I} {l : List I} {v : LV.V I} (p : LV.Pair x y l)
+  (big : 4 ≤ l.length) (m : v ∈ LV.Q l) : (LV.diff x y) v ∈ LV.plus l
+Br4.Triples.empty_ok : Triples.noBlock = true
+Br4.Triples.block_ok : Triples.oneBlock = true
+Br4.Triples.identity {I : Type} [DecidableEq I] {l w : List I} {a b c x y z : I} {f : LV.Test I} (nd : l.Nodup)
+  (p : (a :: b :: c :: x :: y :: z :: w).Perm l) (k : LV.plus l ≤ LinearMap.ker f) (h : Triples.Invariant f l a b c)
+  (g : Triples.Invariant f l x y z) : f (Triples.pattern a b c x y z w) = 0
+Br4.LV.Quad.two_ends {I : Type} [DecidableEq I] {x y a b : I} {l : List I} {v u : LV.V I} (h : LV.Quad a b x y l)
+  (even : l.length % 2 = 0) (p : v ∈ LV.words (a :: b :: x :: y :: l)) (q : u ∈ LV.words (a :: b :: x :: y :: l))
+  (g : (LV.diff a b) v + (LV.diff x y) u ∈ LV.Q (a :: b :: x :: y :: l)) :
+  (Compare.L (a :: b :: x :: y :: l)) ((LV.diff a b) v + (LV.diff x y) u) = (LV.ends a b) v ∧
+    (LV.ends a b) v = (LV.ends x y) u ∧ (Compare.B (a :: b :: x :: y :: l)) ((LV.diff a b) v + (LV.diff x y) u) = 0
+Br4.LV.both_pairs {I : Type} [DecidableEq I] (l : List I) (even : l.length % 2 = 0) : LV.Both l
+Br4.LV.TwoNew.contraction_kernel {I : Type} [DecidableEq I] {x y : I} {l : List I} {v : LV.V I} (h : LV.TwoNew x y l)
+  (big : 2 ≤ l.length) (even : (l.length + 1) % 2 = 0) (m : v ∈ LV.words (x :: y :: l))
+  (z : ⋯.trace (LV.col (x :: y :: l) v) = 1) : v ∈ LV.floorJ x y (x :: y :: l)
+Br4.LV.Quad.pull_J {I : Type} [DecidableEq I] {a b x y : I} {l : List I} {v : LV.V I} (h : LV.Quad a b x y l)
+  (even : l.length % 2 = 0) (pos : 2 ≤ l.length) (m : v ∈ LV.words (a :: b :: x :: l))
+  (k : (LV.phi x y) v ∈ LV.floorJ a b (a :: b :: x :: y :: l)) : v ∈ LV.floorJ a b (a :: b :: x :: l)
+Br4.LV.Quad.split_sum {I : Type} [DecidableEq I] {a b x y : I} {l : List I} {v : LV.V I} (h : LV.Quad a b x y l)
+  (even : l.length % 2 = 0) (big : 2 ≤ l.length) (m : v ∈ LV.Q (a :: b :: x :: y :: l))
+  (k :
+    v ∈
+      LV.plus (a :: b :: x :: y :: l) ⊔ LV.splitSpace a b (a :: b :: x :: y :: l) ⊔
+        LV.splitSpace x y (a :: b :: x :: y :: l)) :
+  v ∈ LV.plus (a :: b :: x :: y :: l)
+Br4.LV.odd_scalar {I : Type} [DecidableEq I] {l : List I} {v : LV.V I} (nd : l.Nodup) (len : 4 ≤ l.length)
+  (even : l.length % 2 = 0) (m : v ∈ LV.Q l) : (Compare.B l) v = 0 ∧ ((Compare.L l) v = 0 → v ∈ LV.plus l)
+Br4.LV.cube_zero_three {I : Type} [DecidableEq I] {l : List I} (nd : l.Nodup) (len : 4 ≤ l.length)
+  (res : l.length % 4 = 2) : LV.cubic l ∈ LV.plus l
+Br4.LV.separate_plus {I : Type} [DecidableEq I] {l : List I} {v : LV.V I} (nd : l.Nodup) (len : 4 ≤ l.length)
+  (m : v ∈ LV.Q l) (lb : (Compare.B l) v = 0) (ll : (Compare.L l) v = 0) : v ∈ LV.plus l
+Br4.LV.TwoNew.modified_zero {I : Type} [DecidableEq I] {x y z : I} {l : List I} {u : LV.V I} (h : LV.TwoNew x y l)
+  (mz : z ∈ l) (m : u ∈ LV.words l) : (LV.diff x y) ((LV.modify x y z) u) ∈ LV.rel (x :: y :: l)
+Br4.LV.TwoNew.mod_move {I : Type} [DecidableEq I] {x y z a : I} {l : List I} {u : LV.V I} (h : LV.TwoNew x y l)
+  (mz : z ∈ l) (ma : a ∈ l) (m : u ∈ LV.words l) :
+  (LV.modify x y z) u + (LV.modify x y a) u ∈ LV.baseS x y (x :: y :: l)
+Br4.LV.TwoNew.obstruction {I : Type} [DecidableEq I] {x y z t : I} {w : List I} (h : LV.TwoNew x y (w ++ [t, z])) :
+  (LV.modify x y z) (LV.cubic (w ++ [t, z])) + (LV.j x y) (LV.witness x z t w) ∈ LV.baseS x y (x :: y :: (w ++ [t, z]))
+Br4.LV.witness_Q {I : Type} [DecidableEq I] {w : List I} {x z t : I} (nd : (LV.support3 x z t w).Nodup) :
+  LV.witness x z t w ∈ LV.Q (LV.support3 x z t w)
+Br4.LV.witness_special {I : Type} [DecidableEq I] {w : List I} {x z t : I} (nd : (LV.support3 x z t w).Nodup)
+  (n : w ≠ []) : LV.Special (LV.support3 x z t w) (LV.witness x z t w)
+Br4.LV.exists_special {I : Type} [DecidableEq I] {l : List I} (nd : l.Nodup) (big : 4 ≤ l.length) : ∃ v, LV.Special l v
+Br4.LV.ordinary_cases {I : Type} [DecidableEq I] {l : List I} {u v : LV.V I} (nd : l.Nodup) (big : 4 ≤ l.length)
+  (m : u ∈ LV.Q l) (h : LV.Special l v) : u ∈ LV.rel l ∨ u + v ∈ LV.rel l
+Br4.LV.TwoNew.join_Q {I : Type} [DecidableEq I] {l : List I} {x y z : I} {u : LV.V I} (h : LV.TwoNew x y l)
+  (big : 3 ≤ l.length) (mz : z ∈ l) (m : u ∈ LV.Q (x :: l)) :
+  (LV.j x y) u ∈ LV.baseS x y (x :: y :: l) ∨ (LV.j x y) u + (LV.modify x y z) (LV.cubic l) ∈ LV.baseS x y (x :: y :: l)
+Br4.LV.TwoNew.mod_zero {I : Type} [DecidableEq I] {l : List I} {x y : I} {u : LV.V I} (h : LV.TwoNew x y l)
+  (big : 4 ≤ l.length) (res : l.length % 4 = 2) (m : u ∈ LV.Q (x :: l)) : (LV.j x y) u ∈ LV.baseS x y (x :: y :: l)
+Br4.LV.Pair.even_end {I : Type} [DecidableEq I] {x y : I} {l : List I} (p : LV.Pair x y l) (big : 5 ≤ l.length)
+  (odd : l.length % 2 = 1) : ∃ u ∈ LV.words l, (LV.ends x y) u = 1 ∧ (LV.diff x y) u ∈ LV.Q l
+Br4.LV.kernel_dimension {I : Type} [DecidableEq I] {l : List I} (nd : l.Nodup) (big : 1 ≤ l.length) :
+  Module.finrank LV.F ↥(LV.Q l) = Module.finrank LV.F ↥(LV.rel l) + defect (l.length + 1)
+Br4.LV.exact_image {I : Type} [DecidableEq I] {l : List I} (nd : l.Nodup) (lo : 1 ≤ l.length) :
+  LV.imageRank l = b (l.length + 1)
+Br4.LV.exact_dim {I : Type} [DecidableEq I] {l : List I} (nd : l.Nodup) (lo : 1 ≤ l.length) :
+  LV.dim l = b (l.length + 1) + defect (l.length + 1)
+Br4.LV.exact_plus {I : Type} [DecidableEq I] {l : List I} (nd : l.Nodup) (lo : 4 ≤ l.length) :
+  LV.dimPlus l = b (l.length + 1) + if l.length % 2 = 0 then 1 else 2
+Br4.LV.realize_kernel (n : ℕ) : LV.words (Cubic.letters n) ⊓ (LV.realize n).ker = LV.rel (Cubic.letters n)
+Br4.LV.cubic_order (n : ℕ) (h : 1 ≤ n) : Nat.card (Cubic.Space n) = 2 ^ (b (n + 1) + defect (n + 1))
+Br4.multilinear_order (n : ℕ) (h : 1 ≤ n) : full (n + 1) n = 2 ^ (b (n + 1) + defect (n + 1))
+Br4.diagonal_exact (n : ℕ) : full (n + 1) n = 2 ^ row (n + 1) (n + 1)
+Br4.diagonal_rank (n : ℕ) (h : 1 ≤ n) : DiagonalRank n
+Br4.Plane.visible_exact (n : ℕ) (h : 1 ≤ n) : Nat.card ↥(Plane.visible n) = 2 ^ b (n + 1)
+Br4.Plane.invisible_exact (n : ℕ) (h : 1 ≤ n) : Nat.card ↥(Plane.invisible n) = 2 ^ defect (n + 1)
+Br4.order_from_repetitions {r : ℕ} (h : RepeatedBounds r) :
+  Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r
+'Br4.LV.Insertion.join_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.Insertion.split_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.Pair.delta' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.Pair.end_decomp' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Patch.cycle_ok' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Patch.sep_ok' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Patch.mod_ok' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Patch.Policy.insert_norm' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.TwoNew.descends' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.TwoNew.cyclic' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.Pair.odd_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.Insertion.iff_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.rot_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.rot_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.Pair.at_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.InJ.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.InJ.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.alternating' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.stable' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.separated_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.separated_image' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.split_kernel' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.split_trivial' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.odd_injective' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Compare.on_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Compare.insert_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Compare.table' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Compare.plus_zero' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.split_plus' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.split_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.Pair.odd_plus' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.Pair.plus_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Triples.empty_ok' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Triples.block_ok' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Triples.identity' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.Quad.two_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.both_pairs' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.TwoNew.contraction_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.Quad.pull_J' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.Quad.split_sum' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.odd_scalar' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.cube_zero_three' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.separate_plus' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.TwoNew.modified_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.TwoNew.mod_move' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.TwoNew.obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.witness_Q' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.witness_special' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.exists_special' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.ordinary_cases' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.TwoNew.join_Q' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.TwoNew.mod_zero' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.Pair.even_end' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.kernel_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.exact_image' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.exact_dim' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.exact_plus' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.realize_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.cubic_order' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.multilinear_order' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.diagonal_exact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.diagonal_rank' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Plane.visible_exact' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Plane.invisible_exact' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.order_from_repetitions' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Br4.Fold.square_Q {I A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] {l : List I} {x : I} {v : LV.V I} {a : A}
+  {f : I → Forms.Slot A} (e : Burnside.ExpFour A) (G : Fold.Reading A C) (u : Forms.Slot A) (p : f x = Forms.square a)
+  (nd : l.Nodup) (m : x ∈ l) (big : 4 ≤ l.length) (g : v ∈ LV.Q l) : (Fold.read e G u f) v = 0
+Br4.Fold.root_Q {I A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] {l : List I} {v : LV.V I}
+  (e : Burnside.ExpFour A) (G : Fold.Reading A C) (f : I → Forms.Slot A) (a : A) (nd : l.Nodup) (big : 4 ≤ l.length)
+  (g : v ∈ LV.Q l) : (Fold.read e G (Forms.square a) f) v = 0
+Br4.Fold.family_image {I A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] (e : Burnside.ExpFour A)
+  (G : Fold.Reading A C) (u : Forms.Slot A) (f : I → Forms.Slot A) (l : List I) :
+  Fold.family e G (u :: List.map f l) = Submodule.map (Fold.read e G u f) (LV.words l)
+Br4.Fold.merge {I A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] {l : List I} {x y : I} {v : LV.V I} {a : A}
+  {f : I → Forms.Slot A} {u : Forms.Slot A} (e : Burnside.ExpFour A) (G : Fold.Reading A C) [DecidableEq I]
+  (p : LV.Insertion x y l) (a₁ : f x = Forms.letter a) (a₂ : f y = Forms.letter a) (big : 3 ≤ l.length)
+  (m : v ∈ LV.words (y :: l)) (z : (LV.ends x y) v = 0) :
+  ∃ w ∈ LV.words l,
+    (Fold.read e G u f) v = (Fold.read e G u f) ((LV.j x y) w) ∧ (LV.diff x y) v + (LV.phi x y) w ∈ LV.rel (y :: l)
+Br4.Fold.merge_zero {I A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] {l : List I} {x y : I} {v : LV.V I}
+  {a : A} {f : I → Forms.Slot A} {u : Forms.Slot A} (e : Burnside.ExpFour A) (G : Fold.Reading A C) [DecidableEq I]
+  (p : LV.Insertion x y l) (a₁ : f x = Forms.letter a) (a₂ : f y = Forms.letter a) (big : 4 ≤ l.length)
+  (m : v ∈ LV.words (y :: l)) (z : (LV.ends x y) v = 0) (h : (LV.diff x y) v ∈ LV.Q (y :: l)) :
+  (Fold.read e G u f) v = 0
+Br4.Fold.last_choice {I A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] {l : List I} {x y : I} {v : LV.V I}
+  {a : A} {f : I → Forms.Slot A} {u : Forms.Slot A} (e : Burnside.ExpFour A) (G : Fold.Reading A C) [DecidableEq I]
+  {r : LV.V I} (p : LV.Pair x y l) (a₁ : f x = Forms.letter a) (a₂ : f y = Forms.letter a) (big : 5 ≤ l.length)
+  (m : v ∈ LV.words l) (n : r ∈ LV.words l) (z : (LV.ends x y) v = (LV.ends x y) r) (g : (LV.diff x y) v ∈ LV.Q l)
+  (h : (LV.diff x y) r ∈ LV.Q l) : (Fold.read e G u f) v = (Fold.read e G u f) r
+Br4.Fold.triples_merge {A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] (e : Burnside.ExpFour A)
+  (G : Fold.Reading A C) {L : List (Forms.Slot A)} (a : A) (u : Forms.Slot A) (h : 1 ≤ L.length) :
+  Fold.family e G (u :: Forms.letter a :: Forms.letter a :: Forms.letter a :: L) ≤
+    Fold.family e G (u :: Forms.square a :: Forms.letter a :: L)
+Br4.Fold.doubles_merge {A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] (e : Burnside.ExpFour A)
+  (G : Fold.Reading A C) {L : List (Forms.Slot A)} (a b' : A) (u : Forms.Slot A) (h : 1 ≤ L.length) :
+  Fold.family e G (u :: Forms.letter a :: Forms.letter a :: Forms.letter b' :: Forms.letter b' :: L) ≤
+    Fold.family e G (u :: Forms.square a :: Forms.letter b' :: Forms.letter b' :: L)
+Br4.Fold.last_pair {A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] (e : Burnside.ExpFour A)
+  (G : Fold.Reading A C) {L : List (Forms.Slot A)} (a : A) (u : Forms.Slot A) (h : 3 ≤ L.length) :
+  Module.finrank LV.F ↥(Fold.family e G (u :: Forms.letter a :: Forms.letter a :: L)) ≤ b (L.length + 2) + 1
+Br4.LV.Third.sym_Q {I : Type} [DecidableEq I] {l : List I} {x y z : I} {v : LV.V I} (h : LV.Third x y z l)
+  (m : v ∈ LV.words l) : (LV.sym x y z) ((LV.j x y) ((LV.diff x z) v)) ∈ LV.Q (y :: l)
+Br4.LV.Third.end_merge {I : Type} [DecidableEq I] {l : List I} {x y z : I} {v : LV.V I} (h : LV.Third x y z l)
+  (m : v ∈ LV.words l) : (LV.triEnd x y z) ((LV.j x y) v) = (LV.ends x z) v
+Br4.LV.Third.special {I : Type} [DecidableEq I] {l : List I} {x y z : I} (h : LV.Third x y z l) (big : 4 ≤ l.length)
+  (even : l.length % 2 = 0) : ∃ v ∈ LV.words l, (LV.ends x z) v = 1 ∧ (LV.sym x y z) ((LV.j x y) v) ∈ LV.Q (y :: l)
+Br4.Fold.triple_swap {I A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] {l : List I} {x z : I} {a : A}
+  {f : I → Forms.Slot A} {u : Forms.Slot A} (e : Burnside.ExpFour A) (G : Fold.Reading A C) [DecidableEq I]
+  (h : LV.Pair x z l) (p : f x = Forms.square a) (c : f z = Forms.letter a) (big : 4 ≤ l.length) :
+  LV.S x z l ≤ (Fold.read e G u f).ker
+Br4.LV.Cancels.bound {I C : Type} [DecidableEq I] [AddCommGroup C] [Module LV.F C] {l : List I} {g : LV.V I →ₗ[LV.F] C}
+  {p : List (I × I)} (c : LV.Cancels g p l) (ne : p ≠ []) :
+  Module.finrank LV.F ↥(Submodule.map g (LV.words (LV.pack p l))) ≤ LV.capacity (l.length + 1)
+Br4.Fold.twins_bound {A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] (e : Burnside.ExpFour A)
+  (G : Fold.Reading A C) (u : Forms.Slot A) (T : List A) (L : List (Forms.Slot A)) (ne : T ≠ [])
+  (big : 4 ≤ T.length * 2 + L.length) :
+  Module.finrank LV.F ↥(Fold.family e G (u :: (Fold.twins T ++ L))) ≤ LV.capacity (L.length + 1)
+Br4.Fold.any_triples_bound {A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] (e : Burnside.ExpFour A)
+  (G : Fold.Reading A C) [Module.Finite LV.F C] (K D R : List A) (h : 5 ≤ D.length + R.length + K.length) (ne : K ≠ [])
+  (m : 1 ≤ D.length + R.length) :
+  Module.finrank LV.F ↥(Fold.family e G (Fold.rawSlots K D R)) ≤ LV.capacity (D.length + R.length)
+Br4.Polar.linear_family {s i : ℕ} (hi : 2 ≤ i) (p : Polar.Profile s i) (L : List (Fin s)) (q : ↑L = ↑p) :
+  Polar.lin (Polar.profile p) = Fold.family ⋯ (Polar.evaluate s hi) (List.map (Forms.letter ∘ Burnside.x) L)
+Br4.Polar.profile_dimension {s i : ℕ} (hs : 5 ≤ s) (lo : s < i + 1) (hi : i + 1 < 3 * s) {p : Polar.Profile s i}
+  (a : Polar.admissible p) : Module.finrank LV.F ↥(Polar.lin (Polar.profile p)) ≤ LV.capacity (Polar.ordinary p).card
+Br4.Polar.even_exact {s i : ℕ} {p : Polar.Profile s i} (hs : 5 ≤ s) (lo : s < i + 1) (hi : i + 1 < 3 * s) (h : 4 ≤ i)
+  (a : Polar.admissible p) (e : (Polar.ordinary p).card % 2 = 0) :
+  Nat.card ↥(Polar.profile p) = 2 ^ Polar.atProfile Polar.detected p ∧
+    Polar.viewSize h p = 2 ^ Polar.atProfile Polar.detected p
+Br4.Polar.line_bound {s i : ℕ} (hs : 5 ≤ s) (lo : s < i + 1) (hi : i + 1 < 3 * s) (h : 4 ≤ i) (p : Polar.Profile s i) :
+  Nat.card ↥(Polar.remainder h p) ≤ 2
+Br4.Fold.OneLine.unique {A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] {a : A} {e : Burnside.ExpFour A}
+  {G : Fold.Reading A C} {L : List (Forms.Slot A)} {c c' : C} (h : Fold.OneLine e G a L c) (m : Fold.OneLine e G a L c')
+  (b : 4 ≤ L.length) : c = c'
+Br4.Fold.both_merge {I A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] {l : List I} {x y : I} {v : LV.V I}
+  {a : A} {f : I → Forms.Slot A} (e : Burnside.ExpFour A) (G : Fold.Reading A C) [DecidableEq I] {i j' : I} {b : A}
+  (u : Forms.Slot A) (t : LV.TwoNew x y (i :: j' :: l)) (h : l ≠ []) (p : f x = Forms.letter a)
+  (q : f y = Forms.letter a) (r : f i = Forms.letter b) (s : f j' = Forms.letter b)
+  (m : v ∈ LV.words (y :: x :: i :: j' :: l)) :
+  ∃ w ∈ LV.words (x :: i :: j' :: l),
+    (Fold.read e G u f) v = (Fold.read e G u (Fold.assign f x (Forms.square a))) w ∧
+      (LV.diff x y) ((LV.diff i j') v) + (LV.phi x y) ((LV.diff i j') w) ∈ LV.Q (y :: x :: i :: j' :: l)
+Br4.Fold.many {I A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] {l : List I} {x y : I} {v : LV.V I} {a : A}
+  {f : I → Forms.Slot A} (e : Burnside.ExpFour A) (G : Fold.Reading A C) [DecidableEq I] {p : List (I × I)} {μ : I → A}
+  (u : Forms.Slot A) (t : LV.TwoNew x y (LV.pack p l)) (r : f x = Forms.letter a) (s : f y = Forms.letter a)
+  (b : ∀ (i j : I), (i, j) ∈ p → f i = Forms.letter (μ i) ∧ f j = Forms.letter (μ i)) (len : 3 ≤ p.length + l.length)
+  (m : v ∈ LV.words (x :: y :: LV.pack p l)) (d : (LV.differences p) ((LV.diff x y) v) ∈ LV.Q (x :: y :: LV.pack p l)) :
+  (Fold.read e G u f) v = 0 ∨ (Fold.read e G u f) v = Fold.hval e G a (u :: (Fold.doubled μ p ++ List.map f l))
+Br4.Fold.exchange {A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] (e : Burnside.ExpFour A)
+  (G : Fold.Reading A C) {L : List (Forms.Slot A)} (a b : A) (h : 3 ≤ L.length) (odd : L.length % 2 = 1) :
+  Fold.hval e G a (Forms.square b :: L) = Fold.hval e G b (Forms.square a :: L)
+Br4.Fold.point_order {A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] (e : Burnside.ExpFour A)
+  (G : Fold.Reading A C) {D U R T : List A} (p : D.Perm U) (q : R.Perm T) (big : 5 ≤ D.length + R.length)
+  (odd : (D.length + R.length) % 2 = 1) : Fold.point e G D R = Fold.point e G U T
+Br4.LV.Third.complete_kill {I : Type} [DecidableEq I] {l : List I} {x y z : I} (h : LV.Third x y z l) :
+  LV.floorJ x z l ≤ Submodule.comap (LV.complete x y z) (LV.Q (y :: l))
+Br4.LV.all_difference {I : Type} [DecidableEq I] {l : List I} {p : LV.Blocks I} (h : (LV.wide p l).Nodup) (v : LV.V I) :
+  (LV.differences (LV.copies p)) ((LV.unfoldAll p) v) = (LV.sumAll p) v
+Br4.LV.add_triple {I : Type} [DecidableEq I] {l : List I} {v : LV.V I} {p : LV.Blocks I} {a b c : I}
+  (h : (LV.wide ((a, b, c) :: p) l).Nodup) (ne : LV.wide p l ≠ []) (m : v ∈ LV.words (LV.narrow p l))
+  (d : (LV.sumAll p) v ∈ LV.Q (LV.wide p l)) :
+  (LV.sumAll ((a, b, c) :: p)) ((LV.front a c) v) ∈ LV.Q (LV.wide ((a, b, c) :: p) l)
+Br4.LV.Third.sweep_color {I : Type} [DecidableEq I] {l : List I} {x y z : I} {v : LV.V I} (h : LV.Third x y z l)
+  (m : v ∈ LV.words l) (r o : Plane.Tone) (g : I → Plane.Tone) :
+  (LV.see r o g) ((LV.complete x y z) v) =
+    Plane.dot (Plane.bracket (g x) (g y)) (g z) * LV.sweep fun a b => (LV.see r o (Plane.insertColors x z g a b)) v
+Br4.LV.two_triples {I : Type} [DecidableEq I] {a b c d e f : I} (h : [a, b, c, d, e, f].Nodup) :
+  (LV.sumAll [(a, b, c), (d, e, f)]) (LV.wt [a, d, c, f]) ∈ LV.Q [a, b, c, d, e, f]
+Br4.LV.Vanishes.rank {I C : Type} [DecidableEq I] [AddCommGroup C] [Module LV.F C] {l : List I} {g : LV.V I →ₗ[LV.F] C}
+  {p : LV.Blocks I} (h : (LV.wide p l).Nodup) (k : LV.Cancels g (LV.pairs p) l) (big : 2 ≤ l.length + List.length p)
+  (ne : p ≠ []) (even : l.length % 2 = 0) (m : LV.Vanishes g p l) :
+  Module.finrank LV.F ↥(Submodule.map g (LV.words (LV.narrow p l))) ≤ b (l.length + 1)
+Br4.Fold.read_all {I A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] {l : List I} {f : I → Forms.Slot A}
+  (e : Burnside.ExpFour A) (G : Fold.Reading A C) {p : LV.Blocks I} [DecidableEq I] (u : Forms.Slot A)
+  (d : (LV.wide p l).Nodup) (h : Fold.Same f p) :
+  ∃ g,
+    List.map g (LV.narrow p l) = Fold.twins (Fold.names f p) ++ List.map f l ∧
+      ∀ v ∈ LV.words (LV.narrow p l), (Fold.read e G u f) ((LV.unfoldAll p) v) = (Fold.read e G u g) v
+Br4.Fold.vanishing {I A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] {l : List I} {a : A} {f : I → Forms.Slot A}
+  {u : Forms.Slot A} (e : Burnside.ExpFour A) (G : Fold.Reading A C) {p : LV.Blocks I} {K : List A}
+  {g : I → Forms.Slot A} [DecidableEq I] (d : (LV.wide p l).Nodup) (s : Fold.Same f p)
+  (b : 4 ≤ l.length + 2 * List.length p) (h : Fold.names f p = a :: K)
+  (t : Fold.hval e G a (u :: (List.map Forms.square K ++ (List.map Forms.letter (a :: K) ++ List.map f l))) = 0)
+  (r : ∀ v ∈ LV.words (LV.narrow p l), (Fold.read e G u f) ((LV.unfoldAll p) v) = (Fold.read e G u g) v) :
+  LV.Vanishes (Fold.read e G u g) p l
+Br4.Fold.key_member {A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] (e : Burnside.ExpFour A)
+  (G : Fold.Reading A C) (K D R : List A) (big : 5 ≤ D.length + R.length + K.length)
+  (odd : (D.length + R.length) % 2 = 1) : Fold.key e G K D R ∈ Fold.family e G (Fold.rawSlots K D R)
+Br4.Fold.key_bound {A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] (e : Burnside.ExpFour A)
+  (G : Fold.Reading A C) [Module.Finite LV.F C] (K D R : List A) (big : 5 ≤ D.length + R.length + K.length)
+  (odd : (D.length + R.length) % 2 = 1) (non : K ++ D ≠ []) (z : Fold.key e G K D R = 0) :
+  Module.finrank LV.F ↥(Fold.family e G (Fold.rawSlots K D R)) ≤ b (D.length + R.length)
+Br4.Polar.map_profile_bound {s i : ℕ} {p : Polar.Profile s i} (hs : 5 ≤ s) (lo : s < i + 1) (h : 2 ≤ i)
+  (a : Polar.admissible p) (odd : (Polar.ordinary p).card % 2 = 1) {C : Type} [AddCommGroup C] [Module LV.F C]
+  [Module.Finite LV.F C] (T : Polar.Result s i →ₗ[LV.F] C) (zero : T (Polar.pointAt h p) = 0) :
+  Module.finrank LV.F ↥(Submodule.map T (Polar.lin (Polar.profile p))) ≤ b (Polar.ordinary p).card
+Br4.Polar.compatible {s i : ℕ} (hi : 4 ≤ i) (ψ : ↥(Marks.multilinear (i + 1)) →* Multiplicative LV.F)
+  (p : Polar.Profile s i) :
+  Fold.Compatible (Polar.expand (Polar.plan p)) (Polar.evaluate s ⋯) (Polar.onTop hi ψ)
+    (Polar.scalar (Polar.test hi ψ p))
+Br4.NextMark.component_congr {i : ℕ} (h : 1 ≤ i) {u v : Burnside.B (i + 1)}
+  (e : (Marks.mark (i + 1)) u = (Marks.mark (i + 1)) v) : NextMark.component i u = NextMark.component i v
+Br4.NextMark.pure_Q {i : ℕ} {I : Type} {l : List I} {v : LV.V I} (hi : 4 ≤ i) (P : NextMark.Chart i) (nd : l.Nodup)
+  (big : 4 ≤ l.length) (m : v ∈ LV.Q l) {t : Forms.Slot (Burnside.B (i + 1))} {f : I → Forms.Slot (Burnside.B (i + 1))}
+  (p : NextMark.Pure t) (q : ∀ j ∈ l, NextMark.Pure (f j)) :
+  (Fold.read ⋯ (Polar.onTop hi (NextMark.read hi P)) t f) v = 0
+Br4.NextMark.doubled_zero {i : ℕ} {I : Type} {l : List I} {v : LV.V I} {a b : I} [DecidableEq I] (h : 4 ≤ i)
+  (P : NextMark.Chart i) (d : LV.TwoNew a b l) (big : 2 ≤ l.length) (m : v ∈ LV.words (a :: b :: l))
+  (q : (LV.diff a b) v ∈ LV.Q (a :: b :: l)) {u : Forms.Slot (Burnside.B (i + 1))} (u₀ : NextMark.Pure u)
+  {f : I → Forms.Slot (Burnside.B (i + 1))} (f₀ : ∀ j ∈ l, NextMark.Pure (f j)) {t : Burnside.B (i + 1)}
+  (e₁ : f a = Forms.letter t) (e₂ : f b = Forms.letter t) : (Fold.read ⋯ (Polar.onTop h (NextMark.read h P)) u f) v = 0
+Br4.Polar.point_unseen {s i : ℕ} (hs : 5 ≤ s) (h : 4 ≤ i) (p : Polar.Profile s i)
+  (odd : (Polar.ordinary p).card % 2 = 1) : (Polar.inspect h p) (Additive.toMul (Polar.pointAt ⋯ p)) = 1
+Br4.Polar.point_in_kernel {s i : ℕ} {p : Polar.Profile s i} (hs : 5 ≤ s) (h : 4 ≤ i) (a : Polar.admissible p)
+  (odd : (Polar.ordinary p).card % 2 = 1) : Additive.toMul (Polar.pointAt ⋯ p) ∈ Polar.remainder h p
+Br4.Polar.repeated_exact {s i : ℕ} (hs : 5 ≤ s) (lo : s < i + 1) (hi : i + 1 < 3 * s) (h : 4 ≤ i)
+  (p : Polar.Profile s i) (a : Polar.admissible p) : Polar.viewSize h p = 2 ^ Polar.atProfile Polar.detected p
+Br4.Polar.point_generates {s i : ℕ} {p : Polar.Profile s i} (hs : 5 ≤ s) (lo : s < i + 1) (hi : i + 1 < 3 * s)
+  (h : 4 ≤ i) (a : Polar.admissible p) (odd : (Polar.ordinary p).card % 2 = 1) {v : Polar.Space s i} :
+  v ∈ Polar.remainder h p ↔ v = 1 ∨ v = Additive.toMul (Polar.pointAt ⋯ p)
+Br4.Polar.chosen_card {s i : ℕ} (lo : s < i + 1) : (Polar.chosen s i).card = Polar.aggregate s (i + 1) Polar.hidden
+Br4.Polar.faces_span {s i : ℕ} (h : 4 ≤ i) (r : Polar.faceRule s h) {M D : Polar.Labels s} (sub : D ⊆ M)
+  (o : Finset.card M % 2 = 1) (e : i + 1 = 3 * (s - Finset.card M) + Finset.card M + Finset.card D) :
+  Polar.faceValue h M D ∈ Polar.candidateSpan s h
+Br4.Polar.basis_card {s i : ℕ} (lo : s < i + 1) (h : 4 ≤ i) (b : Polar.separatePoints s h) :
+  Nat.card ↥(Polar.candidateSpan s h) = 2 ^ Polar.aggregate s (i + 1) Polar.hidden
+Br4.Polar.collective_eq {s i : ℕ} (hs : 5 ≤ s) (lo : s < i + 1) (hi : i + 1 < 3 * s) (h : 4 ≤ i)
+  (r : Polar.faceRule s h) : Polar.collective s h = Polar.candidateSpan s h
+Br4.Polar.row_from_points {s i : ℕ} (hs : 5 ≤ s) (lo : s < i + 1) (hi : i + 1 < 3 * s) (h : 4 ≤ i)
+  (r : Polar.faceRule s h) (b : Polar.separatePoints s h) : full s i = 2 ^ row s (i + 1)
+Br4.Polar.Points.bounds {r : ℕ} (k : Polar.Points r) : RepeatedBounds r
+Br4.Polar.Points.order {r : ℕ} (k : Polar.Points r) :
+  Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r
+'Br4.Fold.square_Q' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.root_Q' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.family_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Fold.merge' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.merge_zero' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.last_choice' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.triples_merge' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Fold.doubles_merge' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Fold.last_pair' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.Third.sym_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.Third.end_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.Third.special' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.triple_swap' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.Cancels.bound' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.twins_bound' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.any_triples_bound' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.linear_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.profile_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.even_exact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.line_bound' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.OneLine.unique' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Fold.both_merge' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.many' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.exchange' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.point_order' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.Third.complete_kill' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.LV.all_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.add_triple' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.LV.Third.sweep_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.two_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.LV.Vanishes.rank' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.read_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Fold.vanishing' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.key_member' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Fold.key_bound' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.map_profile_bound' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.compatible' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.NextMark.component_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.NextMark.pure_Q' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.NextMark.doubled_zero' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.point_unseen' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.point_in_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.repeated_exact' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.point_generates' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.chosen_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.faces_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.basis_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.collective_eq' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.row_from_points' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.Points.bounds' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.Points.order' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Br4.Polar.DoublePlan.nonzero {s i : ℕ} {p : Polar.Profile s i} {a b : Fin (i + 1)} {l : Cubic.W i}
+  (d : Polar.DoublePlan p a b l) (hi : 4 ≤ i) (e : i % 4 = 1) :
+  ∃ φ, ∃ v ∈ Polar.remainder hi p, Multiplicative.toAdd (φ ((Polar.present hi p) v)) = 1
+Br4.Polar.one_double_test {s i : ℕ} (hs : 5 ≤ s) (hi : 4 ≤ i) (p : Polar.Profile s i) (t : Polar.admissible p)
+  (k : Polar.exception (Polar.ordinary p).card (Polar.doubles p).card (s - (Polar.ordinary p).card)) :
+  ∃ φ,
+    Multiplicative.toAdd (φ (Additive.toMul (Polar.pointAt ⋯ p))) = 1 ∧
+      ∀ (q : Polar.Profile s i), p ≠ q → Polar.profile q ≤ φ.ker
+Br4.Polar.first_repeated {s : ℕ} (hs : 5 ≤ s) (e : s % 4 ≠ 3) : full s s = 2 ^ row s (s + 1)
+Br4.NextMark.usage_high {r k : ℕ} {T : Finset (Fin r)} {u : Marks.M r} (m : u ∈ NextMark.used T k) (e : T.card < k) :
+  u = 1
+Br4.NextMark.Paired.short {i s : ℕ} (a : Fin s) {p : NextMark.Mark (i + 1) → Fin s} {P : NextMark.Chart (i + 1)}
+  (h : NextMark.Paired p P) (hi : 3 ≤ i) (z : Inputs s i)
+  (k : List.length (Polar.fiber p a) < List.count a (Lists.inputsList s i z)) :
+  (NextMark.Paired.test hi h) (entry s i z) = 1
+Br4.Polar.mismatch {s i : ℕ} {p q : Polar.Profile s i} {c : Fin s} (m : p ∈ Polar.chosen s i) (n : q ∈ Polar.chosen s i)
+  (a : Polar.Anchor p c) (ne : ¬Polar.exceptional p) (k : p ≠ q) :
+  ∃ j, (Multiset.count j ↑p + if j = c then 1 else 0) < Multiset.count j ↑q
+Br4.Polar.other_profiles {s i : ℕ} {p q : Polar.Profile s i} {c : Fin s} {μ : NextMark.Mark (i + 1) → Fin s}
+  {P : NextMark.Chart (i + 1)} {hi : 3 ≤ i} {t : NextMark.Paired μ P} (k : Polar.Pass hi t) (m : p ∈ Polar.chosen s i)
+  (n : q ∈ Polar.chosen s i) (a : Polar.Anchor p c) (d : Polar.CountsFor μ p c) (ne : ¬Polar.exceptional p)
+  (b : p ≠ q) : Polar.profile q ≤ (Polar.passed k).ker
+Br4.NextMark.feed_mul {i : ℕ} {A : Type} [Group A] {a b : A} (e : Burnside.ExpFour A) (m : a ∈ D A i) (n : b ∈ D A i)
+  (hi : 1 ≤ i) (t : List (Forms.Slot A)) :
+  (Burnside.q (i + Forms.cost t + 2)) (NextMark.feed (a * b) t) =
+    (Burnside.q (i + Forms.cost t + 2)) (NextMark.feed a t) * (Burnside.q (i + Forms.cost t + 2)) (NextMark.feed b t)
+Br4.NextMark.ordered_mark {i : ℕ} (hi : 2 ≤ i) (a : Forms.Slot (Burnside.B (i + 2)))
+  (t : List (Forms.Slot (Burnside.B (i + 2)))) (x₀ x₁ : Fin (i + 2)) (ne : x₀ ≠ x₁) (d : a.idx + 1 + Forms.cost t = i)
+  (off : ∀ (j : Fin (i + 2)), j = x₀ ∨ j = x₁ → ∀ v ∈ a :: t, NextMark.avoids j v) :
+  NextMark.component (i + 1) (NextMark.feed (Burnside.bracket a.val (Burnside.x x₀ * Burnside.x x₁)) t) =
+    NextMark.component (i + 1)
+      (NextMark.feed (Burnside.bracket (Burnside.bracket a.val (Burnside.x x₀)) (Burnside.x x₁)) t)
+Br4.NextMark.capture_at {i s : ℕ} (hi : 3 ≤ i) (μ : NextMark.Mark (i + 1) → Fin s) (P : NextMark.Chart (i + 1))
+  {c : Fin s} {a b : NextMark.Mark (i + 1)} (fib : Polar.fiber μ c = [a, b]) {u : Forms.Slot (Burnside.B s)}
+  {l t : List (Forms.Slot (Burnside.B s))} (off : ∀ v ∈ u :: (l ++ t), NextMark.other c v)
+  (wt : u.idx + Forms.cost (l ++ Forms.letter (Burnside.x c) :: t) = i) :
+  NextMark.capture hi μ P (NextMark.feed u.val (l ++ Forms.letter (Burnside.x c) :: t)) =
+    Fold.value ⋯ (NextMark.sample hi P) (Fold.raised (Polar.expand μ) u)
+      (List.map (Fold.raised (Polar.expand μ)) l ++
+        Forms.letter (Burnside.x a) :: Forms.letter (Burnside.x b) :: List.map (Fold.raised (Polar.expand μ)) t)
+Br4.NextMark.Local.three {r : ℕ} {T : NextMark.Reading₂ r} (h : NextMark.Local T) (a b c : Fin r) :
+  T (Forms.square (NextMark.tri a b c)) (Forms.letter (NextMark.tri a b c)) =
+    T (NextMark.merged a b) (NextMark.unit c) + T (NextMark.merged a c) (NextMark.unit b) +
+      T (NextMark.merged b c) (NextMark.unit a)
+Br4.NextMark.marked_tiles {i : ℕ} (hi : 4 ≤ i) (P : NextMark.Chart i) (L : List (NextMark.Tile (i + 1)))
+  (h : (List.flatMap NextMark.Tile.marks L).Perm (List.finRange (i + 1))) :
+  NextMark.rated hi P (List.map NextMark.Tile.slot L) =
+    Plane.total (↑P).vars fun c => NextMark.played (c (↑P).output) (List.map (NextMark.pieceColor P c) L)
+Br4.NextMark.read_stages {I : Type} {i : ℕ} [DecidableEq I] {w t : List I} {p : NextMark.Stages I (i + 1)}
+  {f : I → List (NextMark.Tile (i + 1))} (hi : 4 ≤ i) (P : NextMark.Chart i) (nd : w.Nodup)
+  (q : w.Perm (LV.pack (NextMark.indices p) t)) (m : NextMark.Complete p t f) :
+  NextMark.rated hi P (List.flatMap (NextMark.enter p (NextMark.slots f)) w) =
+    Plane.total (↑P).vars fun c =>
+      NextMark.stageReading (NextMark.colorOf P c) (c (↑P).output) p w (NextMark.shades f (NextMark.colorOf P c))
+Br4.NextMark.circuit_exists {i s : ℕ} {μ : NextMark.Mark i → Fin s} {c : Fin s}
+  (h : 2 ≤ List.length (Polar.fiber μ c)) : ∃ P, Nonempty (NextMark.Circuit μ c P)
+Br4.NextMark.Layout.formula {I : Type} {i s : ℕ} {μ : NextMark.Mark i → Fin s} {c : Fin s} {p : List (I × I)}
+  {w t : List I} [DecidableEq I] {f : I → NextMark.Position s} {P : NextMark.Chart i} (h : NextMark.Layout μ c f p t)
+  (e : NextMark.Circuit μ c P) (hi : 4 ≤ i) (nd : w.Nodup) (q : w.Perm (LV.pack p t)) :
+  NextMark.rated hi P
+      (List.flatMap (NextMark.enter (NextMark.stages μ f p) (NextMark.slots (NextMark.fixed μ c f))) w) =
+    NextMark.normal (fun z => (f z).sq) p w (NextMark.defaultPaint f c)
+Br4.NextMark.Layout.colored {I : Type} {i s : ℕ} {c : Fin s} {p : List (I × I)} {w t : List I} {a : I}
+  {f : I → NextMark.Position s} {π : NextMark.Mark (i + 1) → Fin s} {P : NextMark.Chart (i + 1)} [DecidableEq I]
+  (h : NextMark.Layout π c f p t) (d : NextMark.Circuit π c P) (hi : 3 ≤ i) (nd : (a :: w).Nodup)
+  (q : (a :: w).Perm (LV.pack p t)) (off : (f a).label ≠ c) :
+  NextMark.capture hi π P (NextMark.liftWord (List.map (NextMark.input f) (a :: w))) =
+    NextMark.normal (fun j => (f j).sq) p (a :: w) (NextMark.defaultPaint f c)
+Br4.NextMark.last_read {I : Type} [DecidableEq I] {x y z : I} {w : List I} {r : I} (b : I → Bool) (d : LV.Pair x y w)
+  (k : z ∈ w) (a : z ≠ x) (c : z ≠ y) (n : r ∉ w) :
+  NextMark.normal b [(x, y)] (r :: w) (NextMark.solo z) = (LV.ends x y) (LV.wt w)
+Br4.NextMark.FirstTwo.peel {I : Type} [DecidableEq I] {x y z : I} {w : List I} {p : List (I × I)} {r : I}
+  {f : NextMark.Palette I} (k : NextMark.FirstTwo p r z f) (h : LV.TwoNew x y (r :: z :: w))
+  (d : ∀ (i j : I), (i, j) ∈ p → LV.Remote x y i j) (b : I → Bool) (e : b x = true) :
+  NextMark.normal b ((x, y) :: p) (r :: x :: z :: y :: w) f = NextMark.normal b p (r :: z :: w) f
+Br4.NextMark.circuit_pass {i s : ℕ} {μ : NextMark.Mark (i + 1) → Fin s} {P : NextMark.Chart (i + 1)} {c : Fin s}
+  {p : Polar.Profile s i} (hs : 5 ≤ s) (hi : 3 ≤ i) (t : NextMark.Paired μ P) (a : Polar.Anchor p c)
+  (m : Polar.admissible p) (k : Polar.CountsFor μ p c) : Polar.Pass hi t
+Br4.NextMark.triple_detect {I : Type} [DecidableEq I] {z : I} {t : List I} {p : LV.Blocks I} {a : I} (b : I → Bool)
+  (sq : ∀ (x y : I), (x, y) ∈ LV.pairs p → b x = true) (d : (a :: LV.wide p t).Nodup) (k : z ∈ t) (e : t.length % 2 = 0)
+  (ne : p ≠ []) :
+  ∃ v ∈ LV.words (LV.narrow p t),
+    (LV.sumAll p) v ∈ LV.Q (LV.wide p t) ∧ (NextMark.endFunctional b (LV.pairs p) a z) v = 1
+Br4.NextMark.top_detect {I : Type} [DecidableEq I] {z : I} {p : List (I × I)} (f : I → Bool)
+  (sq : ∀ (a b : I), (a, b) ∈ p → f a = true) (nd : (LV.pack p [z]).Nodup) (big : 2 ≤ p.length) :
+  ∃ a b w, (a :: b :: w).Perm (LV.pack p [z]) ∧ a ≠ z ∧ b ≠ z ∧ NextMark.normal f p (a :: b :: w) (NextMark.solo z) = 1
+Br4.NextMark.double_signal {i s : ℕ} {μ : NextMark.Mark (i + 1) → Fin s} {c : Fin s} {P : NextMark.Chart (i + 1)}
+  {D R : List (Fin s)} {d : NextMark.Circuit μ c P} {hi : 3 ≤ i} (h : NextMark.Supply μ c [] D R) (hs : 5 ≤ s)
+  (ne : D ≠ []) (odd : (D.length + R.length) % 2 = 1) (pass : Polar.Pass hi d.toPaired) :
+  Fold.point ⋯ (NextMark.sampled pass) (List.map Burnside.x D) (List.map Burnside.x R) = 1
+Br4.NextMark.triple_signal {i s : ℕ} {μ : NextMark.Mark (i + 1) → Fin s} {c : Fin s} {P : NextMark.Chart (i + 1)}
+  {K D R : List (Fin s)} {d : NextMark.Circuit μ c P} {hi : 3 ≤ i} (h : NextMark.Supply μ c K D R) (hs : 5 ≤ s)
+  (ne : K ≠ []) (odd : (D.length + R.length) % 2 = 1) (big : 3 ≤ D.length + R.length)
+  (pass : Polar.Pass hi d.toPaired) :
+  Fold.key ⋯ (NextMark.sampled pass) (List.map Burnside.x K) (List.map Burnside.x D) (List.map Burnside.x R) = 1
+Br4.NextMark.top_signal {i s : ℕ} {μ : NextMark.Mark (i + 1) → Fin s} {c : Fin s} {P : NextMark.Chart (i + 1)}
+  {K : List (Fin s)} {d : NextMark.Circuit μ c P} {hi : 3 ≤ i} (h : NextMark.Supply μ c K [] [c]) (hs : 5 ≤ s)
+  (pass : Polar.Pass hi d.toPaired) : Fold.key ⋯ (NextMark.sampled pass) (List.map Burnside.x K) [] [Burnside.x c] = 1
+Br4.NextMark.all_signals {i s : ℕ} (hs : 5 ≤ s) (lo : s < i + 1) (h : 4 ≤ i) : Polar.separatePoints s h
+Br4.Polar.collective_lower {s i : ℕ} (hs : 5 ≤ s) (lo : s < i + 1) (h : 4 ≤ i) :
+  2 ^ Polar.aggregate s (i + 1) Polar.hidden ≤ Nat.card ↥(Polar.collective s h)
+Br4.Polar.repeated_lower {s i : ℕ} (hs : 5 ≤ s) (lo : s < i + 1) (hi : i + 1 < 3 * s) : 2 ^ row s (i + 1) ≤ full s i
+Br4.all_rows_lower (s i : ℕ) : 2 ^ row s (i + 1) ≤ full s i
+Br4.all_support_lower (s : ℕ) : 2 ^ supportTotal s ≤ Nat.card ↥(joint s)
+Br4.all_factors_lower (r i : ℕ) :
+  2 ^ predicted r (i + 1) ≤ (Burnside.L (Burnside.B r) (i + 1)).relIndex (Burnside.L (Burnside.B r) i)
+Br4.all_order_lower (r : ℕ) : 2 ^ exponent r ≤ Nat.card (Burnside.B r) ∧ ↑(exponent r) = closed r
+Br4.numerical_lower :
+  2 ^ 123046 ≤ Nat.card (Burnside.B 7) ∧ 2 ^ 837223 ≤ Nat.card (Burnside.B 8) ∧ 2 ^ 5709579 ≤ Nat.card (Burnside.B 9)
+Br4.Polar.FaceEquations.points {r : ℕ} (h : Polar.FaceEquations r) : Polar.Points r
+Br4.Polar.FaceEquations.order {r : ℕ} (h : Polar.FaceEquations r) :
+  Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r
+Br4.Polar.FaceEquations.factors {r : ℕ} (h : Polar.FaceEquations r) (i : ℕ) :
+  (Burnside.L (Burnside.B r) (i + 1)).relIndex (Burnside.L (Burnside.B r) i) = 2 ^ predicted r (i + 1)
+Br4.Polar.FaceEquations.nilpotency {r : ℕ} (h : Polar.FaceEquations r) (hr : 7 ≤ r) :
+  Group.nilpotencyClass (Burnside.B r) = 3 * r - 2
+'Br4.Polar.DoublePlan.nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.one_double_test' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.first_repeated' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.usage_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.NextMark.Paired.short' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Polar.other_profiles' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.feed_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.NextMark.ordered_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.NextMark.capture_at' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.Local.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.NextMark.marked_tiles' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.read_stages' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.circuit_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.NextMark.Layout.formula' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.Layout.colored' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.last_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.NextMark.FirstTwo.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.NextMark.circuit_pass' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.triple_detect' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.top_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.NextMark.double_signal' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.triple_signal' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.top_signal' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.NextMark.all_signals' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.collective_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.repeated_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.all_rows_lower' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.all_support_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.all_factors_lower' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.all_order_lower' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.numerical_lower' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.FaceEquations.points' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.FaceEquations.order' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.FaceEquations.factors' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Polar.FaceEquations.nilpotency' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+def Br4.Face.Seed : ℕ → Prop :=
+fun r =>
+  ∃ U,
+    (Finset.card U = if r % 4 = 1 then 1 else 0) ∧
+      ∀ (h : 2 ≤ r + Finset.card U), Face.atSet ⋯ (Polar.evaluate r h) Burnside.x U = 0
+def Br4.Face.SeedsUpTo : ℕ → Prop :=
+fun r => ∀ (q : ℕ), 9 ≤ q → q < 2 * r → q % 2 = 1 → Face.Seed q
+Br4.Face.specialize {A : Type} [Group A] {r n : ℕ} (e : Burnside.ExpFour A) (p : Fin r → Forms.Slot A) (hn : 5 ≤ n)
+  {g : Burnside.B r} (hg : g ∈ joint r) (m : g ∈ Burnside.L (Burnside.B r) n)
+  (z : (Burnside.q (n + 1)) g ∈ Subgroup.map (Burnside.q (n + 1)) (Engel.ideal (Burnside.B r) n)) :
+  Engel.In A (n + Face.extra p) ((Face.sub e p) g)
+Br4.Face.enlarge {A C : Type} [Group A] [AddCommGroup C] [Module LV.F C] {r : ℕ} (e : Burnside.ExpFour A)
+  (G : Fold.Reading A C) (f : Fin r → A) {U H : Face.SetOf r} (hr : 5 ≤ r) (odd : r % 2 = 1) (le : U ⊆ H)
+  (z : Face.atSet ⋯ (Polar.evaluate r ⋯) Burnside.x U = 0) : Face.atSet e G f H = 0
+Br4.Face.collapse {s i : ℕ} (hi : 4 ≤ i) {M T : Face.SetOf s} (sub : T ⊆ M) (hs : 7 ≤ s) (o : Finset.card M % 2 = 1)
+  (ne : ¬Polar.exception (Finset.card M) (Finset.card T + 1) (s - Finset.card M))
+  (seed : Face.Seed (s + (s - Finset.card M))) : ∏ j ∈ M \ T, Polar.faceValue hi M (insert j T) = 1
+Br4.Face.Root.correction {r : ℕ} [NeZero r] {z : Burnside.B r} (hr : 2 ≤ r) (h : z ∈ Face.Root.bad ∅)
+  (hz : z ∈ joint r) : ∃ u ∈ joint (r + 1), (Burnside.q (r + 1)) (Face.Root.dbl u) = (Burnside.q (r + 1)) z
+Br4.Face.Root.projected {r : ℕ} [NeZero r] (actors : Face.Root.W r) (avoid : 0 ∉ actors) (s w t : Face.Root.W r) :
+  (List.map Face.Root.col (Face.Root.keepRow actors (Face.Root.raw s w t))).prod = 1
+Br4.Face.Root.odd_cuts {r : ℕ} {l : Face.Root.W r} (nd : List.Nodup l) (len : 4 ≤ List.length l)
+  (res : List.length l % 4 = 2) :
+  ∃ a, (List.map Face.Root.Cut.first a).sum = 0 ∧ (List.map Face.Root.Cut.full a).sum = 1
+Br4.Face.Root.norm_rows {r : ℕ} [NeZero r] {l : Face.Root.W r} (a : List (Face.Root.Cut l)) (avoid : 0 ∉ l) :
+  (List.map Face.Root.col (List.flatMap Face.Root.Cut.lift a)).prod = 1
+Br4.Face.Root.lift_relation {r : ℕ} [NeZero r] (hr : 2 ≤ r) (l : List (Face.Root.W r))
+  (h : (List.map Face.Root.col l).prod = 1) (full : ∀ w ∈ l, ∀ (j : Fin r), j = 0 ∨ j ∈ w) :
+  ∃ u ∈ joint (r + 1), (Burnside.q (r + 1)) (Face.Root.dbl u) = (Burnside.q (r + 1)) (List.map Face.Root.comb l).prod
+Br4.Face.Root.odd_lift {r : ℕ} [NeZero r] {l : Face.Root.W r} (nd : List.Nodup l) (len : List.length l + 1 = r)
+  (big : 7 ≤ r) (res : r % 4 = 3) (avoid : 0 ∉ l) (all : ∀ (j : Fin r), j = 0 ∨ j ∈ l) :
+  ∃ a,
+    (List.map Face.Root.Cut.full a).sum = 1 ∧
+      (List.map Face.Root.Cut.first a).sum = 0 ∧
+        (∀ w ∈ Face.Root.excess a, l ⊆ w ∧ List.length w = r) ∧
+          ∃ u ∈ joint (r + 1),
+            (Burnside.q (r + 1)) (Face.Root.dbl u) =
+              (Burnside.q (r + 1)) (List.map Face.Root.comb (Face.Root.excess a)).prod
+Br4.Face.seven : Face.Seed 7
+Br4.Face.of_seeds {r : ℕ} (z : Face.SeedsUpTo r) : Polar.FaceEquations r
+Br4.Face.equivalence : (∀ (r : ℕ), Polar.FaceEquations r) ↔ ∀ (q : ℕ), 9 ≤ q → q % 2 = 1 → Face.Seed q
+Br4.full_through_ten (s i : ℕ) (h : i < 10 ∨ s = 7 ∧ i < 11) : full s i = 2 ^ row s (i + 1)
+Br4.through_ten (r i : ℕ) (hi : i < 10 ∨ r ≤ 7 ∧ i < 11) :
+  (Burnside.L (Burnside.B r) (i + 1)).relIndex (Burnside.L (Burnside.B r) i) = 2 ^ predicted r (i + 1)
+Br4.first_ten_index (r : ℕ) : (Burnside.L (Burnside.B r) 10).index = 2 ^ ∑ i ∈ Finset.range 10, predicted r (i + 1)
+Br4.new_factors :
+  (Burnside.L (Burnside.B 7) 9).relIndex (Burnside.L (Burnside.B 7) 8) = 2 ^ 16640 ∧
+    (Burnside.L (Burnside.B 7) 10).relIndex (Burnside.L (Burnside.B 7) 9) = 2 ^ 19711 ∧
+      (Burnside.L (Burnside.B 7) 11).relIndex (Burnside.L (Burnside.B 7) 10) = 2 ^ 19293 ∧
+        (Burnside.L (Burnside.B 8) 9).relIndex (Burnside.L (Burnside.B 8) 8) = 2 ^ 67055 ∧
+          (Burnside.L (Burnside.B 8) 10).relIndex (Burnside.L (Burnside.B 8) 9) = 2 ^ 96272 ∧
+            (Burnside.L (Burnside.B 9) 9).relIndex (Burnside.L (Burnside.B 9) 8) = 2 ^ 222381 ∧
+              (Burnside.L (Burnside.B 9) 10).relIndex (Burnside.L (Burnside.B 9) 9) = 2 ^ 374993
+Br4.quotient_values :
+  Nat.card (Burnside.B 7 ⧸ Burnside.L (Burnside.B 7) 11) = 2 ^ 81571 ∧
+    Nat.card (Burnside.B 8 ⧸ Burnside.L (Burnside.B 8) 10) = 2 ^ 238551 ∧
+      Nat.card (Burnside.B 9 ⧸ Burnside.L (Burnside.B 9) 10) = 2 ^ 791084
+Br4.numerical_of_seeds (z : Face.SeedsUpTo 9) :
+  Nat.card (Burnside.B 7) = 2 ^ 123046 ∧ Nat.card (Burnside.B 8) = 2 ^ 837223 ∧ Nat.card (Burnside.B 9) = 2 ^ 5709579
+'Br4.Face.specialize' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Face.enlarge' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Face.collapse' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Face.Root.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Face.Root.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Face.Root.odd_cuts' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Face.Root.norm_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Face.Root.lift_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Face.Root.odd_lift' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Face.seven' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Face.of_seeds' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Face.equivalence' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.full_through_ten' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.through_ten' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.first_ten_index' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.new_factors' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.quotient_values' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.numerical_of_seeds' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+def Br4.Cyclic.mixed.{u_1} : {G : Type u_1} → [Group G] → G → G → G → G → G :=
+fun {G} [Group G] l b i a => Marks.act id l [i ^ 2, a, b, a, a] * Marks.act id l [a, b, i ^ 2, a, a]
+def Br4.Cyclic.admissible : List Burnside.Letter → Prop :=
+fun l => (∀ i ∈ l, ↑i < 4) ∧ 1 ∈ l ∧ 2 ∈ l ∧ 3 ∈ l ∧ 4 ≤ (List.filter (fun i => i != 3) l).length
+def Br4.Cyclic.matchesStar : {r : ℕ} → 4 ≤ r + 1 → Finset (Fin r) → Fin r → Fin r → Fin r → Burnside.B r → Prop :=
+fun {r} h C i j k d =>
+  ∃ (m : Cyclic.component i j k d ∈ Burnside.L (Burnside.B r) (r + 1)),
+    (Polar.evalLayer r (r + 1)) ⟨Cyclic.component i j k d, m⟩ * Cyclic.spoke h i ∈ Cyclic.wall C
+def Br4.Cyclic.ThreeReadings : (r : ℕ) → [NeZero r] → 4 ≤ r + 1 → Prop :=
+fun r [NeZero r] h =>
+  ∀ (i j k : Fin r),
+    0 ∉ {i, j, k} →
+      {i, j, k}.card = 3 →
+        ∃ d,
+          Cyclic.matchesStar h {i, j, k} i j k d ∧
+            Cyclic.matchesStar h {i, j, k} j k i d ∧ Cyclic.matchesStar h {i, j, k} k i j d
+def Br4.Cyclic.UpTo : ℕ → Prop :=
+fun n => ∀ (r : ℕ), 9 ≤ r → r < 2 * n → r % 4 = 1 → Face.Seed r
+Br4.Face.Root.excess_end {r : ℕ} {L : Face.Root.W r} {i : Fin r} (nd : List.Nodup L) (len : List.length L + 1 = r)
+  (big : 3 ≤ r) (m : i ∈ L) (a : List (Face.Root.Cut L)) :
+  (Face.Root.edge i (List.erase L i)) (LV.total (Face.Root.excess a)) = (List.map Face.Root.Cut.full a).sum
+Br4.Face.Root.resolved {r : ℕ} [NeZero r] {l : Face.Root.W r} (nd : (0 :: l).Nodup) (len : List.length l + 1 = r)
+  (big : 3 ≤ r) (a : List (Face.Root.Cut l)) (full : (List.map Face.Root.Cut.full a).sum = 1)
+  (zero : (List.map Face.Root.Cut.first a).sum = 0) :
+  ∃ f,
+    ∑ i ∈ List.toFinset l, (LV.rename (Face.Root.fuse i)) (f i) = LV.total (Face.Root.excess a) ∧
+      ∀ i ∈ l, f i ∈ LV.words (0 :: l) ∧ (LV.diff 0 i) (f i) ∈ LV.Q (0 :: l) ∧ (LV.ends 0 i) (f i) = 1
+Br4.Face.Root.eval_excess {r : ℕ} [NeZero r] {l : Face.Root.W r} (h : 4 ≤ r) (big : 5 ≤ r) (nd : (0 :: l).Nodup)
+  (len : List.length l + 1 = r) (all : ∀ (j : Fin r), j = 0 ∨ j ∈ l) (a : List (Face.Root.Cut l))
+  (full : (List.map Face.Root.Cut.full a).sum = 1) (z : (List.map Face.Root.Cut.first a).sum = 0) :
+  Multiplicative.toAdd ((Polar.evaluate r ⋯).run r (List.map Face.Root.comb (Face.Root.excess a)).prod) =
+    ∑ i ∈ Finset.univ.erase 0, Face.single h i
+Br4.Face.Root.fold_profile {r : ℕ} [NeZero r] {p : Polar.Profile r r} (_hr : 4 ≤ r)
+  (e : Polar.marks Face.Root.foldLabel = ↑p) {u : Burnside.B (r + 1)} (m : u ∈ joint (r + 1)) {v : Burnside.B r}
+  (mv : v ∈ Burnside.L (Burnside.B r) r) (eq : (Burnside.q (r + 1)) (Face.Root.dbl u) = (Burnside.q (r + 1)) v) :
+  (Polar.evalLayer r r) ⟨v, mv⟩ ∈ Polar.profile p
+Br4.Face.seed_three {r : ℕ} (hr : 7 ≤ r) (o : r % 4 = 3) : Face.Seed r
+Br4.Face.remaining_iff : (∀ (r : ℕ), Polar.FaceEquations r) ↔ ∀ (q : ℕ), 9 ≤ q → q % 4 = 1 → Face.Seed q
+Br4.full_first_repeated (s : ℕ) : full s s = 2 ^ row s (s + 1)
+Br4.full_second_repeated (s : ℕ) (o : s % 4 ≠ 1) : full s (s + 1) = 2 ^ row s (s + 2)
+Br4.Cyclic.valid : Cyclic.correct = true
+Br4.Cyclic.identity.{u_1} {G : Type u_1} [Group G] (e : Burnside.ExpFour G) (f : Burnside.Letter → G) :
+  Cyclic.mixed (f 1) (f 2) (f 0) (f 3) * Cyclic.mixed (f 2) (f 0) (f 1) (f 3) * Cyclic.mixed (f 0) (f 1) (f 2) (f 3) =
+      (List.map (Marks.act f (f 0)) Cyclic.tails).prod ∧
+    ∀ w ∈ Cyclic.tails, Cyclic.admissible w
+Br4.Cyclic.mixed_full {r : ℕ} {S : Finset (Fin r)} {a b c : Burnside.B r} (ha : a ∈ Cyclic.step S 1)
+  (hb : b ∈ Cyclic.step S 1) (hc : c ∈ Cyclic.step S 1) (d : Burnside.B r) :
+  NextMark.extract r r (Cyclic.mixed b c a d) * NextMark.extract r r (Cyclic.mixed c a b d) *
+      NextMark.extract r r (Cyclic.mixed a b c d) ∈
+    Cyclic.depth S Finset.univ 5
+Br4.Cyclic.cyclic_wall {r : ℕ} {C : Finset (Fin r)} (c : C.card = 3) {a b i : Burnside.B r} (ha : a ∈ Cyclic.step C 1)
+  (hb : b ∈ Cyclic.step C 1) (hi : i ∈ Cyclic.step C 1) (d : Burnside.B r) :
+  have v :=
+    NextMark.extract r r (Cyclic.mixed b i a d) * NextMark.extract r r (Cyclic.mixed i a b d) *
+      NextMark.extract r r (Cyclic.mixed a b i d);
+  ∃ (h : v ∈ Burnside.L (Burnside.B r) (r + 1)), (Polar.evalLayer r (r + 1)) ⟨v, h⟩ ∈ Cyclic.wall C
+Br4.Cyclic.intersect {r : ℕ} {C D : Finset (Fin r)} {v : Polar.Space r (r + 1)} [NeZero r] (hr : 7 ≤ r)
+  (odd : r % 2 = 1) (h : 4 ≤ r + 1) (z : Cyclic.silent h v) (o : 0 ∉ C) (o' : 0 ∉ D) (small : (C ∩ D).card ≤ 1)
+  (c : v ∈ Cyclic.localProfiles C) (d : v ∈ Cyclic.localProfiles D) : v = 1
+Br4.Cyclic.seed_of_triples {r : ℕ} [NeZero r] {h : 4 ≤ r + 1} (hr : 9 ≤ r) (o : r % 4 = 1) (z : Cyclic.TripleRule r h) :
+  Face.Seed r
+Br4.Cyclic.seed_of_readings {r : ℕ} {h : 4 ≤ r + 1} [NeZero r] (hr : 9 ≤ r) (o : r % 4 = 1)
+  (p : Cyclic.ThreeReadings r h) : Face.Seed r
+Br4.Cyclic.from_readings
+  (m : ∀ (r : ℕ) [inst : NeZero r], 9 ≤ r → r % 4 = 1 → ∀ (h : 4 ≤ r + 1), Cyclic.ThreeReadings r h) (r : ℕ) :
+  Polar.FaceEquations r
+Br4.Cyclic.finish {r : ℕ} (p : Cyclic.UpTo r) :
+  (Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r) ∧
+    (∀ (i : ℕ), (Burnside.L (Burnside.B r) (i + 1)).relIndex (Burnside.L (Burnside.B r) i) = 2 ^ predicted r (i + 1)) ∧
+      (7 ≤ r → Group.nilpotencyClass (Burnside.B r) = 3 * r - 2)
+Br4.Cyclic.numeric (p : Face.Seed 9) (q : Face.Seed 13) (t : Face.Seed 17) :
+  Nat.card (Burnside.B 7) = 2 ^ 123046 ∧ Nat.card (Burnside.B 8) = 2 ^ 837223 ∧ Nat.card (Burnside.B 9) = 2 ^ 5709579
+'Br4.Face.Root.excess_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Face.Root.resolved' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Face.Root.eval_excess' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Face.Root.fold_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Face.seed_three' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Face.remaining_iff' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.full_first_repeated' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.full_second_repeated' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Cyclic.valid' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Cyclic.identity' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Cyclic.mixed_full' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Cyclic.cyclic_wall' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Cyclic.intersect' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Cyclic.seed_of_triples' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Cyclic.seed_of_readings' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Cyclic.from_readings' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Cyclic.finish' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Cyclic.numeric' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+def Br4.Cyclic.ScalarRule : (r : ℕ) → [NeZero r] → Prop :=
+fun r [NeZero r] =>
+  ∀ (i b : Fin r) (w : Face.Root.W r),
+    (0 :: i :: b :: w).Nodup → (i :: b :: w).length + 1 = r → (Compare.L (i :: b :: w)) (Cyclic.lead i b w) = 0
+def Br4.Polar.FaceEquations : ℕ → Prop :=
+fun r => ∀ (s : ℕ), 7 ≤ s → s ≤ r → ∀ (i : ℕ), 8 ≤ i → s < i + 1 → i + 1 < 3 * s → ∀ (h : 4 ≤ i), Polar.faceRule s h
+def Br4.exponent : ℕ → ℕ :=
+fun r => binom supportTotal r
+def Br4.closed : ℕ → ℝ :=
+fun r =>
+  ((4 + 2 * √2) ^ r - (4 - 2 * √2) ^ r) / (4 * √2) + (↑r - 1) * 2 ^ r + 1 - ↑(r.choose 2) - ↑(r.choose 3) -
+    ↑(r.choose 4)
+def Br4.predicted : ℕ → ℕ → ℕ :=
+fun r n => binom (fun s => row s n) r
+def Br4.layerOrders : ℕ → List ℕ :=
+fun r =>
+  List.map (fun i => (Burnside.L (Burnside.B r) (i + 1)).relIndex (Burnside.L (Burnside.B r) i))
+    (List.range (3 * r - 2))
+Br4.Cyclic.marked.{u_1} {G : Type u_1} [Group G] {A B : Subgroup G} [A.Normal] [B.Normal] {l b u v : G}
+  {P Q : Subgroup G} [P.Normal] [Q.Normal] (law : Burnside.ExpFour G) (e : Marks.BinaryNormal A)
+  (f : Marks.BinaryNormal B) (p : Marks.BinaryNormal P) (q : Marks.BinaryNormal Q) (hl : l ∈ A) (hb : b ∈ B)
+  (hu : u ∈ P) (hv : v ∈ Q) (d : G) : Cyclic.mixed l b (u * v) d = 1
+Br4.Cyclic.mixed_op {I : Type} [DecidableEq I] (x y b : I) (s : List I) :
+  LV.op (Cyclic.pairPoly (LV.wt [x, y] + LV.wt [y, x]) (LV.wt [b]) (LV.inc s)) = 0
+Br4.Cyclic.poly_Q {I : Type} [DecidableEq I] {l w : List I} {x b : I} (nd : l.Nodup) (m : x ∈ l) (e : x ≠ b)
+  (a : x ∉ w) : (LV.select l) (Cyclic.poly x b w) ∈ LV.Q l
+Br4.Cyclic.edge_mixed {I : Type} [DecidableEq I] {w : List I} {x b j : I} (nd : (x :: b :: w).Nodup) (m : j ∈ w)
+  (ne : 2 ≤ w.length) : (Face.Root.edge j ((x :: b :: w).erase j)) (Cyclic.poly x b w) = 1
+Br4.Cyclic.probe_component {r : ℕ} [NeZero r] {w : Face.Root.W r} {i b k : Fin r} (nd : (0 :: i :: b :: w).Nodup)
+  (len : (i :: b :: w).length + 1 = r) (a : List (Face.Root.Cut (i :: b :: w)))
+  (h : (List.map Face.Root.Cut.first a).sum = Cyclic.lead i b w) (m : k ∈ w) :
+  (Face.Root.probe (i :: b :: w) k) (LV.total (Cyclic.residual a)) ∈ LV.Q (0 :: i :: b :: w)
+Br4.Cyclic.relative {r : ℕ} [NeZero r] {w s : Face.Root.W r} {i b : Fin r} (nd : (0 :: i :: b :: w).Nodup)
+  (len : (i :: b :: w).length + 1 = r) (all : ∀ (j : Fin r), j = 0 ∨ j ∈ i :: b :: w)
+  (p : List.Perm s (0 :: i :: b :: w)) (a : List (Face.Root.Cut (i :: b :: w)))
+  (h : (List.map Face.Root.Cut.first a).sum = Cyclic.lead i b w) :
+  have g := Cyclic.remove s (Cyclic.front i b w);
+  have z := (List.map Face.Root.comb (Cyclic.residual a)).prod;
+  g ∈ joint r ∧ z ∈ joint r ∧ z ∈ Burnside.L (Burnside.B r) r ∧ g * z⁻¹ ∈ Face.Root.bad ∅
+Br4.Cyclic.ordinary {r : ℕ} [NeZero r] {w s : Face.Root.W r} {i b : Fin r} {C : Face.SetOf r} {σ : Equiv.Perm (Fin r)}
+  (odd : r % 2 = 1) (h : 4 ≤ r) (hr : 9 ≤ r) (c : Finset.card C = 3) (ci : σ i ∈ C) (cb : σ b ∈ C) (cz : σ 0 ∈ C)
+  (nd : (0 :: i :: b :: w).Nodup) (len : (i :: b :: w).length + 1 = r) (all : ∀ (j : Fin r), j = 0 ∨ j ∈ i :: b :: w)
+  (p : List.Perm s (0 :: i :: b :: w)) (q : Cyclic.lead i b w ∈ LV.plus (i :: b :: w)) :
+  have g := Cyclic.remove s (Cyclic.front i b w);
+  g ∈ joint r ∧
+    g ∈ Burnside.L (Burnside.B r) r ∧
+      Multiplicative.toAdd ((Polar.evaluate r ⋯).run r g) + ∑ j, Face.single h j ∈ Cyclic.allowedSpace h σ i C
+Br4.Cyclic.transfer_read {r : ℕ} {C : Face.SetOf r} (hr : 7 ≤ r) (odd : r % 2 = 1) (h : 4 ≤ r) (σ : Equiv.Perm (Fin r))
+  (i : Fin r) (g : Burnside.B r) (gm : g ∈ joint r) (gk : g ∈ Burnside.L (Burnside.B r) r)
+  (ok : Multiplicative.toAdd ((Polar.evaluate r ⋯).run r g) + ∑ j, Face.single h j ∈ Cyclic.allowedSpace h σ i C) :
+  ∃ (m : (Cyclic.promote σ i) g ∈ Burnside.L (Burnside.B r) (r + 1)),
+    (Polar.evalLayer r (r + 1)) ⟨(Cyclic.promote σ i) g, m⟩ * Cyclic.spoke ⋯ (σ i) ∈ Cyclic.wall C
+Br4.Cyclic.readings {r : ℕ} [NeZero r] (hr : 9 ≤ r) (o : r % 4 = 1) (k : Cyclic.ScalarRule r) (h : 4 ≤ r + 1) :
+  Cyclic.ThreeReadings r h
+Br4.Cyclic.Scan.start (s : Cyclic.Scan.State) : Cyclic.Scan.run 6 s = Cyclic.Scan.run 2 s
+Br4.Cyclic.Scan.period (n : ℕ) (le : 2 ≤ n) (s : Cyclic.Scan.State) : Cyclic.Scan.run (n + 4) s = Cyclic.Scan.run n s
+Br4.Cyclic.Scan.vanish {I : Type} [DecidableEq I] {b x : I} {w : List I} (nd : (x :: b :: w).Nodup)
+  (res : w.length % 4 = 2) : (Compare.L (x :: b :: w)) ((LV.select (x :: b :: w)) (Cyclic.poly x b w)) = 0
+Br4.Cyclic.scalar_rule (r : ℕ) [NeZero r] (_hr : 9 ≤ r) (o : r % 4 = 1) : Cyclic.ScalarRule r
+Br4.Face.all_seeds (q : ℕ) : 9 ≤ q → q % 2 = 1 → Face.Seed q
+Br4.Polar.all_faces (r : ℕ) : Polar.FaceEquations r
+Br4.all_order (r : ℕ) : Nat.card (Burnside.B r) = 2 ^ exponent r ∧ ↑(exponent r) = closed r
+Br4.all_factors (r i : ℕ) :
+  (Burnside.L (Burnside.B r) (i + 1)).relIndex (Burnside.L (Burnside.B r) i) = 2 ^ predicted r (i + 1)
+Br4.all_nilpotency (r : ℕ) (hr : 7 ≤ r) : Group.nilpotencyClass (Burnside.B r) = 3 * r - 2
+Br4.orders_789 :
+  Nat.card (Burnside.B 7) = 2 ^ 123046 ∧ Nat.card (Burnside.B 8) = 2 ^ 837223 ∧ Nat.card (Burnside.B 9) = 2 ^ 5709579
+Br4.classes_789 :
+  Group.nilpotencyClass (Burnside.B 7) = 19 ∧
+    Group.nilpotencyClass (Burnside.B 8) = 22 ∧ Group.nilpotencyClass (Burnside.B 9) = 25
+Br4.factors_7 :
+  layerOrders 7 =
+    List.map (fun x => 2 ^ x)
+      [14, 21, 112, 518, 1806, 4004, 7561, 11891, 16640, 19711, 19293, 16491, 12083, 7133, 3591, 1561, 476, 112, 28]
+Br4.factors_8 :
+  layerOrders 8 =
+    List.map (fun x => 2 ^ x)
+      [16, 28, 168, 882, 3570, 9492, 21092, 39976, 67055, 96272, 118048, 127232, 119056, 95096, 66304, 40112, 20104,
+        8540, 3136, 840, 168, 36]
+Br4.factors_9 :
+  layerOrders 9 =
+    List.map (fun x => 2 ^ x)
+      [18, 36, 240, 1410, 6498, 20118, 51486, 113904, 222381, 374993, 549505, 711728, 809452, 805904, 710200, 551312,
+        372007, 219852, 113508, 49392, 18186, 5784, 1380, 240, 45]
+'Br4.Cyclic.marked' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Cyclic.mixed_op' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Cyclic.poly_Q' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Cyclic.edge_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Cyclic.probe_component' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Cyclic.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Cyclic.ordinary' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Cyclic.transfer_read' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Cyclic.readings' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Cyclic.Scan.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Cyclic.Scan.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Br4.Cyclic.Scan.vanish' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Cyclic.scalar_rule' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Br4.Face.all_seeds' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.Polar.all_faces' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.all_order' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.all_factors' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.all_nilpotency' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.orders_789' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.classes_789' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.factors_7' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.factors_8' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Br4.factors_9' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]

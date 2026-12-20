@@ -1,0 +1,66 @@
+def Burnside.rels : (d : ℕ) → Set (FreeGroup (Fin d)) :=
+fun d => Set.range fun w => w ^ 4
+@[reducible] def Burnside.B : ℕ → Type :=
+fun d => PresentedGroup (Burnside.rels d)
+Burnside.finiteB (d : ℕ) : Finite (Burnside.B d)
+Burnside.upper : Nat.card (Burnside.B 6) ≤ 2 ^ 18191
+Burnside.lower : 2 ^ 18191 ≤ Nat.card (Burnside.B 6)
+theorem Burnside.order_B64 : Nat.card (Burnside.B 6) = 2 ^ 18191 :=
+le_antisymm Burnside.upper Burnside.lower
+Burnside.class_B64 : Group.nilpotencyClass (Burnside.B 6) = 16
+Burnside.abEquiv (d : ℕ) : Abelianization (Burnside.B d) ≃* Burnside.Coordinates (Fin d) 4
+Burnside.second_factor : Nonempty (Burnside.Factor 1 ≃* Burnside.Coordinates (Fin 15) 2)
+Burnside.higher_factors (k : ℕ) (hk : k ≤ 13) :
+  Nonempty (Burnside.Factor (k + 2) ≃* Burnside.Coordinates (Fin (Burnside.width k)) 2)
+Burnside.Model.faithful_affine : Function.Injective ⇑(Burnside.Model.realize Burnside.Model.data)
+'Burnside.finiteB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.nilpotentB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.abEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.pairs_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.third_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.order_class_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.square_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.diff_changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.beta_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.reach_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.Cubic.all_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.Aff.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.Aff.translation_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.PC.correct_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.High.Valid.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.Model.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.Model.block_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burnside.PC.accepts' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Burnside.Seed.propagated' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Burnside.Model.all_fourth_powers' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Burnside.Model.attained' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Burnside.upper' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Burnside.lower' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Burnside.order_B64' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Burnside.class_B64' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Burnside.higher_factors' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Burnside.Model.faithful_affine' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Burnside.upper passed the dependency check with 4 required computations.
+Burnside.lower passed the dependency check with 5 required computations.
+Burnside.order_B64 passed the dependency check with 9 required computations.
+Burnside.Model.faithful_affine passed the dependency check with 10 required computations.

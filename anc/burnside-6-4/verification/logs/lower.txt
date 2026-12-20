@@ -1,0 +1,39 @@
+candidate degree 1 dimension 7
+candidate degree 2 dimension 43
+candidate degree 3 dimension 218
+candidate degree 4 dimension 868
+candidate degree 5 dimension 2563
+candidate degree 6 dimension 5804
+candidate degree 7 dimension 10979
+candidate degree 8 dimension 17949
+candidate degree 9 dimension 25519
+candidate degree 10 dimension 32349
+candidate degree 11 dimension 37579
+candidate degree 12 dimension 40798
+candidate degree 13 dimension 42373
+candidate degree 14 dimension 43018
+candidate degree 15 dimension 43213
+candidate degree 16 dimension 43249
+candidate degree 17 dimension 43255
+basis and filtration checked
+left and right maps commute
+cube and sandwich identity checked
+cycle checked
+swap checked
+inversion checked
+transvection checked
+star and trace checked
+weights 2 to 2 rank 15
+weights 3 to 3 rank 70
+weights 4 to 4 rank 280
+weights 5 to 7 rank 4529
+weights 8 to 8 rank 2805
+weights 9 to 10 rank 6055
+weights 11 to 11 rank 2094
+weights 12 to 12 rank 1301
+weights 13 to 13 rank 694
+weights 14 to 14 rank 245
+weights 15 to 15 rank 70
+weights 16 to 16 rank 21
+sum from weight 11 through 16 4425
+lower bound for log2 of |B(6,4)| 18191

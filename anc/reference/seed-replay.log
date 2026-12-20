@@ -1,0 +1,121 @@
+Separate leanchecker -v M invocations
+replaying SeedEnds
+elapsed 25.33 maxrss 2345968
+Checked SeedEnds
+replaying SeedCount
+elapsed 7.70 maxrss 2346084
+Checked SeedCount
+replaying SeedProbe
+elapsed 5.48 maxrss 2347116
+Checked SeedProbe
+replaying SeedLetter
+elapsed 5.26 maxrss 2347288
+Checked SeedLetter
+replaying SeedResolve
+elapsed 5.26 maxrss 2347288
+Checked SeedResolve
+replaying SeedEvaluate
+elapsed 23.12 maxrss 2383696
+Checked SeedEvaluate
+replaying SeedCorrection
+elapsed 6.08 maxrss 2380552
+Checked SeedCorrection
+replaying SeedThree
+elapsed 5.98 maxrss 2399252
+Checked SeedThree
+replaying SeedCyclicData
+elapsed 9.99 maxrss 1860316
+Checked SeedCyclicData
+replaying SeedCyclicRun
+elapsed 90.83 maxrss 2907384
+Checked SeedCyclicRun
+replaying SeedCyclicProof
+elapsed 19.65 maxrss 2012344
+Checked SeedCyclicProof
+replaying SeedDepth
+elapsed 23.15 maxrss 2072196
+Checked SeedDepth
+replaying SeedTree
+elapsed 5.74 maxrss 2072152
+Checked SeedTree
+replaying SeedCyclic
+elapsed 5.70 maxrss 2072196
+Checked SeedCyclic
+replaying SeedWall
+elapsed 6.57 maxrss 2366332
+Checked SeedWall
+replaying SeedIntersect
+elapsed 25.69 maxrss 2404020
+Checked SeedIntersect
+replaying SeedTriangle
+elapsed 7.85 maxrss 2404148
+Checked SeedTriangle
+replaying SeedMixed
+elapsed 5.97 maxrss 2404740
+Checked SeedMixed
+replaying SeedConsequences
+elapsed 26.03 maxrss 2447444
+Checked SeedConsequences
+replaying SeedMarked
+elapsed 23.36 maxrss 2074304
+Checked SeedMarked
+replaying SeedOperator
+elapsed 6.62 maxrss 2440768
+Checked SeedOperator
+replaying SeedInvisible
+elapsed 8.96 maxrss 2401936
+Checked SeedInvisible
+replaying SeedResponse
+elapsed 26.58 maxrss 2402184
+Checked SeedResponse
+replaying SeedPolynomial
+elapsed 5.85 maxrss 2403148
+Checked SeedPolynomial
+replaying SeedBalance
+elapsed 5.76 maxrss 2404008
+Checked SeedBalance
+replaying SeedProject
+elapsed 33.55 maxrss 2405520
+Checked SeedProject
+replaying SeedSpecialize
+elapsed 5.91 maxrss 2405396
+Checked SeedSpecialize
+replaying SeedOrdinary
+elapsed 5.67 maxrss 2407376
+Checked SeedOrdinary
+replaying SeedRelabel
+elapsed 6.59 maxrss 2405576
+Checked SeedRelabel
+replaying SeedDelete
+elapsed 6.75 maxrss 2408404
+Checked SeedDelete
+replaying SeedCompare
+elapsed 5.75 maxrss 2408584
+Checked SeedCompare
+replaying SeedMachine
+elapsed 53.96 maxrss 5607420
+Checked SeedMachine
+replaying SeedPriority
+elapsed 7.08 maxrss 2371432
+Checked SeedPriority
+replaying SeedScan
+elapsed 6.16 maxrss 2059124
+Checked SeedScan
+replaying SeedSweep
+elapsed 24.29 maxrss 2372468
+Checked SeedSweep
+replaying SeedScore
+elapsed 6.12 maxrss 2372140
+Checked SeedScore
+replaying SeedColumns
+elapsed 29.44 maxrss 2397956
+Checked SeedColumns
+replaying SeedScalar
+elapsed 22.34 maxrss 2402036
+Checked SeedScalar
+replaying AllSeeds
+elapsed 5.68 maxrss 2403656
+Checked AllSeeds
+replaying AllSeedsNumbers
+elapsed 24.53 maxrss 2674776
+Checked AllSeedsNumbers

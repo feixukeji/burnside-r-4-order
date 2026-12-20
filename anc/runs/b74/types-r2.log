@@ -1,0 +1,22 @@
+TYPE 2 1 1 1 2
+TYPE_SUM 2 1 2 2 0
+c columns overlaps overlap-rank powers rank new cumulative
+2 3 0 0 3 0 3 5
+3 9 4 4 12 7 2 7
+4 16 19 10 24 13 3 10
+5 28 41 20 47 26 2 12
+6 42 78 33 82 42 0 12
+TYPE 2 2 1,1 1 1
+TYPE_SUM 2 2 1 1 0
+TYPE 2 3 2,1 1 2
+TYPE_SUM 2 3 2 2 0
+TYPE 2 4 2,2 1 1
+TYPE 2 4 3,1 1 2
+TYPE_SUM 2 4 3 3 0
+TYPE 2 5 3,2 2 2
+TYPE 2 5 4,1 1 2
+TYPE_SUM 2 5 2 6 4
+TYPE_SUM 2 6 0 0 0
+n columns difference-rank closed-rank other deep cumulative
+factor bounds (including final zero) 2 3 2 3 2 0
+upper bound on log2 of order 12

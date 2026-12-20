@@ -1,0 +1,166 @@
+candidate degree 1 dimension 8
+candidate degree 2 dimension 57
+candidate degree 3 dimension 337
+candidate degree 4 dimension 1576
+candidate degree 5 dimension 5433
+candidate degree 6 dimension 14365
+closure degree 7 support 7 slots 219 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 14
+ closure operation 4 initial rank 14
+ closure final rank 15 new full support 204
+candidate degree 7 dimension 31894
+closure degree 8 support 7 slots 1480 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 40
+ closure operation 4 initial rank 45
+ closure final rank 51 new full support 1429
+candidate degree 8 dimension 60973
+closure degree 9 support 7 slots 4951 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 50
+ closure operation 4 initial rank 61
+ closure final rank 72 new full support 4879
+candidate degree 9 dimension 100992
+closure degree 10 support 7 slots 10775 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 50
+ closure operation 4 initial rank 61
+ closure final rank 72 new full support 10703
+candidate degree 10 dimension 147885
+closure degree 11 support 7 slots 16837 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 50
+ closure operation 4 initial rank 61
+ closure final rank 72 new full support 16765
+candidate degree 11 dimension 195100
+closure degree 12 support 7 slots 19861 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 50
+ closure operation 4 initial rank 61
+ closure final rank 72 new full support 19789
+candidate degree 12 dimension 235112
+closure degree 13 support 7 slots 18230 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 50
+ closure operation 4 initial rank 61
+ closure final rank 72 new full support 18158
+candidate degree 13 dimension 263770
+closure degree 14 support 7 slots 13226 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 50
+ closure operation 4 initial rank 61
+ closure final rank 72 new full support 13154
+candidate degree 14 dimension 281334
+closure degree 15 support 7 slots 7590 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 50
+ closure operation 4 initial rank 61
+ closure final rank 72 new full support 7518
+candidate degree 15 dimension 290217
+closure degree 16 support 7 slots 3432 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 50
+ closure operation 4 initial rank 61
+ closure final rank 72 new full support 3360
+candidate degree 16 dimension 293829
+closure degree 17 support 7 slots 1255 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 50
+ closure operation 4 initial rank 61
+ closure final rank 72 new full support 1183
+candidate degree 17 dimension 295054
+closure degree 18 support 7 slots 387 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 50
+ closure operation 4 initial rank 61
+ closure final rank 72 new full support 315
+candidate degree 18 dimension 295369
+closure degree 19 support 7 slots 121 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 50
+ closure operation 4 initial rank 61
+ closure final rank 72 new full support 49
+candidate degree 19 dimension 295418
+closure degree 20 support 7 slots 79 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 50
+ closure operation 4 initial rank 61
+ closure final rank 72 new full support 7
+candidate degree 20 dimension 295425
+basis and filtration checked
+left and right maps commute
+cube and sandwich identity checked
+cycle checked
+swap checked
+inversion checked
+transvection checked
+star and trace checked
+weights 2 to 2 rank 21 support totals 0 21 0 0 0 0 0
+weights 3 to 3 rank 112 support totals 0 42 70 0 0 0 0
+weights 4 to 4 rank 518 support totals 0 63 280 175 0 0 0
+weights 5 to 7 rank 13371 support totals 0 42 1015 4725 5754 1750 85
+weights 8 to 8 rank 11891 support totals 0 0 0 1400 5544 4347 600
+weights 9 to 10 rank 36351 support totals 0 0 0 1050 10395 18445 6461
+weights 11 to 11 rank 19293 support totals 0 0 0 0 2310 10038 6945
+weights 12 to 12 rank 16491 support totals 0 0 0 0 840 7427 8224
+weights 13 to 13 rank 12082 support totals 0 0 0 0 315 4228 7539
+weights 14 to 14 rank 7133 support totals 0 0 0 0 0 1715 5418
+weights 15 to 15 rank 3591 support totals 0 0 0 0 0 490 3101
+weights 16 to 16 rank 1561 support totals 0 0 0 0 0 147 1414
+weights 17 to 17 rank 476 support totals 0 0 0 0 0 0 476
+weights 18 to 18 rank 112 support totals 0 0 0 0 0 0 112
+weights 19 to 19 rank 28 support totals 0 0 0 0 0 0 28
+sum from weight 11 through 19 60767
+lower bound for log2 of |B(7,4)| 123045
+	Command being timed: "$work/lower"
+	User time (seconds): 29933.62
+	System time (seconds): 10.11
+	Percent of CPU this job got: 50%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:19:48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32901412
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 7936190
+	Voluntary context switches: 261
+	Involuntary context switches: 3235915
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

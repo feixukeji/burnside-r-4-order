@@ -1,0 +1,31 @@
+a1114u09n01.mghpcc.ycrc.yale.edu
+2026-12-20T12:13:32-05:00
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+make: '.build/OnlyFaces.olean' is up to date.
+Checking Audit
+	Command being timed: "make -j1 -f Modules.mk .build/OnlyFaces.olean all"
+	User time (seconds): 226.40
+	System time (seconds): 0.95
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:54.94
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2994168
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 115
+	Minor (reclaiming a frame) page faults: 69931
+	Voluntary context switches: 53973
+	Involuntary context switches: 11717
+	Swaps: 0
+	File system inputs: 12280
+	File system outputs: 384
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-20T12:17:31-05:00
+Replaying Audit
+2026-12-20T12:18:06-05:00

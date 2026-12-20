@@ -1,0 +1,98 @@
+2 6 0 0 6 0 6 9
+3 24 10 10 31 16 8 17
+4 63 64 39 96 46 17 34
+5 162 202 113 287 141 21 55
+6 355 582 278 769 347 8 63
+word (0, 0, 1, 1, 1, 2) weight 2 [3]
+weight 3 nonzero coordinates [9]
+weight 4 nonzero coordinates [18]
+weight 5 nonzero coordinates [34]
+weight 6 nonzero coordinates []
+[y^2,x,x,x,z] in P7
+2 10 0 0 10 0 10 14
+3 50 20 20 64 30 20 34
+4 175 160 105 270 120 55 89
+5 595 675 401 1085 496 99 188
+6 1731 2610 1320 3930 1647 84 272
+word (1, 0, 2, 3, 3, 3) weight 2 [8]
+weight 3 nonzero coordinates [16]
+weight 4 nonzero coordinates [44]
+weight 5 nonzero coordinates [122]
+weight 6 nonzero coordinates []
+[a,b,c,x,x,x] in P7
+t identities and repeated tails OK
+top test on [x^2,y,c,y^2,x] [[0, 0, 0], [0, 0, 1], [1, 1, 0]]
+2 10 0 0 10 0 10 14
+3 50 20 20 64 30 20 34
+4 175 160 105 270 120 55 89
+5 595 675 401 1085 496 99 188
+6 1731 2610 1320 3930 1647 84 272
+7 4157 8816 3520 12994 4077 80 352
+[a,b,c,x,x,x] in gamma_8
+all lengths: selected 2 gap patterns 192 zero
+all lengths: selected 4 gap patterns 1920 zero
+all lengths: inversion count and minimum split OK
+direct length 3 odd coefficients 6 value 1
+direct length 4 odd coefficients 12 value 0
+direct length 5 odd coefficients 92 value 1
+direct length 6 odd coefficients 302 value 0
+direct length 7 odd coefficients 1312 value 1
+direct length 8 odd coefficients 4294 value 0
+direct length 9 odd coefficients 15110 value 1
+direct checks OK
+mixed cubic dimensions 19 45 residual zero
+numerator masks 0x0 0x0 0x0 0x0 0x3fc 0x3fc 0x3fc 0xcc 0x3fc 0x2a8 0x198 sum 0x3fc
+arity 9 T, T+, L, extra ends 492 493 1 0 0 0 0 0 0
+2 21 0 0 21 0 21 27
+3 147 56 56 188 77 70 97
+4 777 623 441 1218 497 280 377
+5 3927 4004 2521 7384 3108 819 1196
+6 17136 23394 12544 40628 15687 1449 2645
+weight 7 upper 2261
+weight 8 upper 2805
+weight 9 upper 3130
+weight 10 upper 2925
+weight 11 upper 2094
+weight 12 upper 1301
+weight 13 upper 694
+weight 14 upper 245
+weight 15 upper 70
+weight 16 upper 21
+weight 17 upper 0
+support 1 e 2 ordinary weights from s: 2
+support 2 e 8 ordinary weights from s: 1 2 3 2
+support 3 e 39 ordinary weights from s: 2 8 15 8 6
+support 4 e 210 ordinary weights from s: 5 27 52 56 40 20 10
+support 5 e 1198 ordinary weights from s: 14 79 181 264 281 214 110 40 15
+support 6 e 6941 ordinary weights from s: 35 215 621 1144 1491 1434 1061 604 245 70 21
+all 63 supports OK (lower bound input: Sun--Hu)
+rank 1 e 2 log2 2
+rank 2 e 8 log2 12
+rank 3 e 39 log2 69
+rank 4 e 210 log2 422
+rank 5 e 1198 log2 2728
+rank 6 e 6941 log2 18191
+rank 7 e 40404 log2 123046
+rank 8 e 235431 log2 837223
+rank 9 e 1372122 log2 5709579
+rank 10 e 7997233 log2 38969994
+layer and binomial sums through 32, ordinary factors through 6 OK
+ordinary 7: 14 21 112 518 1806 4004 7561 11891 16640 19711 19293 16491 12083 7133 3591 1561 476 112 28
+full support 7: 85 600 2031 4430 6945 8224 7540 5418 3101 1414 476 112 28
+lower-r7-prefix.log 2 2 observed 21 theorem 21
+lower-r7-prefix.log 3 3 observed 112 theorem 112
+lower-r7-prefix.log 4 4 observed 518 theorem 518
+lower-r7-prefix.log 5 7 observed 13371 theorem 13371
+lower-r7-prefix.log lower total 14036 theorem 14036
+lower-r7-prefix.log all reported intervals and support totals agree
+ordinary names 7 special pair 0 rank 84
+ordinary names 6 special pair 1 rank 35
+ordinary names 5 special pair 0 rank 14
+ordinary names 4 special pair 1 rank 6
+supplied 290 norms, actor words 1068 1073 1201 1175 1188 1125 and all 21 group polarization tests passed
+independently generated 324 norms, actor words 1199 1232 1236 1240 1243 1220 and all 21 group polarization tests passed
+weight 13 folded rank-six tests 4 terms, rank 6 per two-triple set
+weight 13 word terms 1068 ordered mark read 1
+weight 8 one doubled name: 84 polarized + 5 edges + 1 ordered mark = 90
+rank 7 matched computational bounds 123046 123046
+All replay checks passed.

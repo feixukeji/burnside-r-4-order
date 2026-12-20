@@ -1,0 +1,36 @@
+candidate degree 1 dimension 8
+candidate degree 2 dimension 57
+candidate degree 3 dimension 337
+candidate degree 4 dimension 1576
+candidate degree 5 dimension 5433
+candidate degree 6 dimension 14365
+closure degree 7 support 7 slots 219 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 14
+ closure operation 4 initial rank 14
+ closure final rank 15 new full support 204
+candidate degree 7 dimension 31894
+closure degree 8 support 7 slots 1480 sandwich rank 0
+ closure operation 0 initial rank 0
+ closure operation 1 initial rank 0
+ closure operation 2 initial rank 0
+ closure operation 3 initial rank 40
+ closure operation 4 initial rank 45
+ closure final rank 51 new full support 1429
+candidate degree 8 dimension 60973
+basis and filtration checked
+left and right maps commute
+cube and sandwich identity checked
+cycle checked
+swap checked
+inversion checked
+transvection checked
+star and trace checked
+weights 2 to 2 rank 21 support totals 0 21 0 0 0 0 0
+weights 3 to 3 rank 112 support totals 0 42 70 0 0 0 0
+weights 4 to 4 rank 518 support totals 0 63 280 175 0 0 0
+weights 5 to 7 rank 13371 support totals 0 42 1015 4725 5754 1750 85
+sum from weight 11 through 7 0
+lower bound for log2 of |B(7,4)| 14036

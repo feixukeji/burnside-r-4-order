@@ -1,0 +1,23 @@
+2 21 0 0 21 0 21 27
+3 147 56 56 188 77 70 97
+4 777 623 441 1218 497 280 377
+5 3927 4004 2521 7384 3108 819 1196
+6 17136 23394 12544 40628 15687 1449 2645
+weight 7 upper 2261
+weight 8 upper 2805
+weight 9 upper 3130
+weight 10 upper 2925
+weight 11 upper 2094
+weight 12 upper 1301
+weight 13 upper 694
+weight 14 upper 245
+weight 15 upper 70
+weight 16 upper 21
+weight 17 upper 0
+support 1 e 2 ordinary weights from s: 2
+support 2 e 8 ordinary weights from s: 1 2 3 2
+support 3 e 39 ordinary weights from s: 2 8 15 8 6
+support 4 e 210 ordinary weights from s: 5 27 52 56 40 20 10
+support 5 e 1198 ordinary weights from s: 14 79 181 264 281 214 110 40 15
+support 6 e 6941 ordinary weights from s: 35 215 621 1144 1491 1434 1061 604 245 70 21
+all 63 supports OK (lower bound input: Sun--Hu)
